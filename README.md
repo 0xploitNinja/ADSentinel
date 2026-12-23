@@ -228,9 +228,11 @@ Use ADSentinel only on Active Directory environments you are authorized to asses
 | [Contributing](CONTRIBUTING.md) | Contribution guidelines |
 | [Changelog](CHANGELOG.md) | Project release history |
 
-## Contributing
-
 Contributions are welcome. Please review the [contribution guidelines](CONTRIBUTING.md) before submitting changes.
+
+## Contributors
+
+Contributions are welcome. See [CONTRIBUTING.md](CONTRIBUTING.md) to get started.
 
 ## License
 
@@ -238,7 +240,7 @@ ADSentinel is released under the [MIT License](LICENSE).
 
 Copyright (c) 2026 0xploitNinja.
 
-## Author
+## Created by
 
 **0xploitNinja**
 
