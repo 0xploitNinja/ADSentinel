@@ -32,7 +32,6 @@ from adsentinel.collectors.enumeration.models import (
 from adsentinel.core.base import AuditModule
 from adsentinel.core.models import Finding, Severity, Status
 
-
 # ---------------------------------------------------------------------------
 # Helpers
 # ---------------------------------------------------------------------------

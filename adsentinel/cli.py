@@ -21,6 +21,7 @@ from adsentinel.collectors.configuration import (
     EvidenceInput,
     Platform,
 )
+from adsentinel.collectors.enumeration.enumerate_cli import enumerate as enumerate_cmd
 from adsentinel.collectors.evidence_cli import evidence_app
 from adsentinel.collectors.feed_cli import feed_app
 from adsentinel.collectors.file_import import (
@@ -28,7 +29,6 @@ from adsentinel.collectors.file_import import (
     load_configuration,
 )
 from adsentinel.collectors.linux import LinuxCollector
-from adsentinel.collectors.enumeration.enumerate_cli import enumerate as enumerate_cmd
 from adsentinel.collectors.live_cli import live
 from adsentinel.collectors.manifest import load_collection_manifest
 from adsentinel.collectors.manifest_executor import execute_manifest

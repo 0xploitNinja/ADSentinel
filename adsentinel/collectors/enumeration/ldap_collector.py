@@ -340,7 +340,7 @@ class LDAPEnumerationCollector:
         if self._connection is None:
             raise CollectionError("Not connected to LDAP.")
 
-        from ldap3 import SUBTREE, LEVEL, BASE
+        from ldap3 import BASE, LEVEL, SUBTREE
 
         scope_map = {"SUBTREE": SUBTREE, "LEVEL": LEVEL, "BASE": BASE}
         ldap_scope = scope_map.get(scope, SUBTREE)

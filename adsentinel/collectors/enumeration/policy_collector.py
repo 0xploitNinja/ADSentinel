@@ -13,9 +13,9 @@ from typing import Any
 
 from adsentinel.collectors.base import CollectionError
 from adsentinel.core.configuration import (
+    AccessControlPolicy,
     AccountGovernancePolicy,
     AccountLockoutPolicy,
-    AccessControlPolicy,
     AuditLoggingPolicy,
     AuthenticationPolicy,
     CertificateServicesPolicy,
