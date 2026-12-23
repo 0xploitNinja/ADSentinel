@@ -96,13 +96,7 @@ pip install -e ".[enumerate]"
 ### Run a Live Assessment
 
 ```bash
-adsentinel enumerate \
-    --server <DC_IP_OR_HOSTNAME> \
-    --domain <DOMAIN_FQDN> \
-    --username "<DOMAIN>\\<username>" \
-    --port 389 --no-ssl \
-    --output results/enumeration.json \
-    --report results/assessment.html
+adsentinel enumerate -s <DC_IP> -d <DOMAIN> -u "DOMAIN\\user" --port 389 --no-ssl -o results/enumeration.json -r results/assessment.html
 ```
 
 ### Authentication Options
