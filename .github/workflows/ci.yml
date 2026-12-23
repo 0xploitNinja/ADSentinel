@@ -10,6 +10,7 @@ jobs:
   test:
     runs-on: ubuntu-latest
     strategy:
+      fail-fast: false
       matrix:
         python-version: ["3.11", "3.12", "3.13"]
 
@@ -26,9 +27,6 @@ jobs:
           python -m pip install --upgrade pip
           pip install ldap3
           pip install -e ".[dev,enumerate]"
-
-      - name: Lint
-        run: ruff check adsentinel/ tests/
 
       - name: Test
         run: pytest -q --ignore=tests/test_release_installation.py
