@@ -55,12 +55,3 @@ ignore = [
     "RUF012",
     "F401",
 ]
-
-[tool.ruff.lint]
-ignore = [
-    "BLE001",
-    "S110",
-    "SIM102",
-    "RUF012",
-    "F401",
-]
