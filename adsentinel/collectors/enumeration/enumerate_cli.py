@@ -1,8 +1,8 @@
 """CLI command for LDAP-based AD enumeration and full security assessment.
 
-Collects live AD data via LDAP, runs all 150+ security controls
-plus enumeration-specific modules, maps to compliance frameworks
-(PCI DSS, NIST, ISO, CIS), and generates an interactive HTML report.
+Collects live AD data via LDAP, runs 64 technical security controls
+(34 policy + 30 enumeration), maps to compliance frameworks
+(PCI DSS, NIST, ISO, CIS, SOC 2), and generates an interactive HTML report.
 
 Usage:
     adsentinel enumerate \\

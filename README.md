@@ -164,8 +164,8 @@ flowchart TD
     B --> C[Enumeration Result]
     C --> D[Policy Collector]
     D --> E[Domain Configuration]
-    E --> F[Assessment Engine - 150+ Controls]
-    C --> G[Enumeration Modules - 30+ Controls]
+    E --> F[Policy Controls - 34 Technical]
+    C --> G[Enumeration Controls - 30]
     F --> H[Combined Findings]
     G --> H
     H --> I[Compliance Mapper]
