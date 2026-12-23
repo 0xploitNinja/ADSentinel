@@ -1,0 +1,989 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta http-equiv="Content-Security-Policy"
+          content="default-src 'none'; style-src 'unsafe-inline'; base-uri 'none'; form-action 'none';">
+    <title>ADSentinel | Scoped Assessment</title>
+
+    <style>
+        :root {
+            color-scheme: dark;
+            --background: #0d1117;
+            --surface: #161b22;
+            --border: #30363d;
+            --text: #e6edf3;
+            --muted: #8b949e;
+            --green: #3fb950;
+            --red: #f85149;
+            --yellow: #d29922;
+            --blue: #58a6ff;
+        }
+
+        * { box-sizing: border-box; }
+
+        body {
+            margin: 0;
+            background: var(--background);
+            color: var(--text);
+            font-family: system-ui, sans-serif;
+            line-height: 1.6;
+        }
+
+        header {
+            padding: 30px 5%;
+            background: var(--surface);
+            border-bottom: 1px solid var(--border);
+        }
+
+        header h1 {
+            color: var(--green);
+            margin: 0;
+            font-size: 32px;
+        }
+
+        header p { margin: 4px 0; }
+
+        main {
+            max-width: 1500px;
+            margin: auto;
+            padding: 30px;
+        }
+
+        section {
+            background: var(--surface);
+            border: 1px solid var(--border);
+            border-radius: 10px;
+            padding: 24px;
+            margin-bottom: 24px;
+        }
+
+        h2, h3 { margin-top: 0; }
+
+        h2 {
+            font-size: 21px;
+            padding-bottom: 12px;
+            border-bottom: 1px solid var(--border);
+        }
+
+        .muted { color: var(--muted); }
+        .pass { color: var(--green); }
+        .fail { color: var(--red); }
+        .warning { color: var(--yellow); }
+        .info { color: var(--blue); }
+
+        .grid {
+            display: grid;
+            grid-template-columns:
+                repeat(auto-fit, minmax(180px, 1fr));
+            gap: 16px;
+            margin: 20px 0;
+        }
+
+        .metric {
+            padding: 20px;
+            border: 1px solid var(--border);
+            border-radius: 8px;
+            background: var(--background);
+        }
+
+        .metric-label {
+            font-size: 13px;
+            color: var(--muted);
+        }
+
+        .metric-value {
+            font-size: 30px;
+            font-weight: 700;
+            margin-top: 6px;
+        }
+
+        .notice {
+            padding: 16px;
+            border-left: 3px solid var(--yellow);
+            background: var(--background);
+            margin: 16px 0;
+        }
+
+        .coverage-track {
+            height: 8px;
+            background: var(--border);
+            border-radius: 6px;
+            overflow: hidden;
+            margin: 10px 0;
+        }
+
+        .coverage-fill {
+            height: 100%;
+            background: var(--blue);
+            border-radius: 6px;
+        }
+
+        .framework-card {
+            background: var(--background);
+            border: 1px solid var(--border);
+            border-radius: 8px;
+            padding: 20px;
+            margin: 16px 0;
+        }
+
+        .framework-card h3 {
+            margin-bottom: 8px;
+        }
+
+        .compliance-reference {
+            border-left: 3px solid var(--blue);
+        }
+
+        .table-wrapper { overflow-x: auto; }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            font-size: 14px;
+        }
+
+        th, td {
+            padding: 12px;
+            text-align: left;
+            border-bottom: 1px solid var(--border);
+            overflow-wrap: anywhere;
+        }
+
+        th {
+            color: var(--muted);
+            font-weight: 600;
+        }
+
+        details {
+            background: var(--background);
+            border: 1px solid var(--border);
+            border-radius: 8px;
+            margin: 12px 0;
+            padding: 16px;
+        }
+
+        summary {
+            cursor: pointer;
+            font-weight: 600;
+            overflow-wrap: anywhere;
+        }
+
+        details[open] > summary {
+            margin-bottom: 18px;
+        }
+
+        .finding {
+            border-left: 3px solid var(--border);
+        }
+
+        .finding[data-status="Fail"] {
+            border-left-color: var(--red);
+        }
+
+        .finding[data-status="Pass"] {
+            border-left-color: var(--green);
+        }
+
+        .finding[data-status="Not Assessed"] {
+            border-left-color: var(--yellow);
+        }
+
+        .finding-meta {
+            display: grid;
+            grid-template-columns:
+                repeat(auto-fit, minmax(200px, 1fr));
+            gap: 12px;
+            margin: 16px 0;
+        }
+
+        .finding-meta div {
+            padding: 12px;
+            border: 1px solid var(--border);
+            border-radius: 6px;
+            overflow-wrap: anywhere;
+        }
+
+        code {
+            font-family: monospace;
+            color: var(--blue);
+            overflow-wrap: anywhere;
+        }
+
+        footer {
+            text-align: center;
+            padding: 30px;
+            color: var(--muted);
+            border-top: 1px solid var(--border);
+        }
+
+        @media (max-width: 600px) {
+            main { padding: 12px; }
+            section { padding: 16px; }
+            .metric-value { font-size: 24px; }
+        }
+
+        @media print {
+            :root {
+                color-scheme: light;
+                --background: #ffffff;
+                --surface: #ffffff;
+                --text: #111111;
+                --muted: #555555;
+                --border: #cccccc;
+                --green: #176b32;
+                --red: #a32020;
+                --yellow: #805600;
+                --blue: #164e91;
+            }
+
+            section { break-inside: auto; }
+            .metric { break-inside: avoid; }
+        }
+    </style>
+</head>
+
+<body>
+
+{% macro percentage(value) %}
+    {{ value ~ '%' if value is not none else 'N/A' }}
+{% endmacro %}
+
+{% macro status_class(status) -%}
+    {%- if status == 'Pass' -%}pass
+    {%- elif status == 'Fail' -%}fail
+    {%- elif status == 'Not Assessed' -%}warning
+    {%- elif status == 'Error' -%}fail
+    {%- else -%}muted
+    {%- endif -%}
+{%- endmacro %}
+
+<header>
+    <h1>ADSentinel</h1>
+    <p>Active Directory Security Posture Management</p>
+    <p class="muted">By {{ report.author }}</p>
+</header>
+
+<main>
+
+    <section>
+        <h2>Scoped Security Assessment</h2>
+
+        <p><strong>Domain:</strong> {{ report.domain }}</p>
+        <p><strong>Report ID:</strong> <code>{{ report.report_id }}</code></p>
+        <p><strong>Generated:</strong> {{ report.generated_at }}</p>
+        <p><strong>Mode:</strong> Offline evidence assessment</p>
+        <p>
+            <strong>Applicability catalog:</strong>
+            {{ report.applicability_version }}
+        </p>
+
+        <div class="notice">
+            Results apply only to supplied configuration evidence
+            and declared assessment scopes.
+        </div>
+    </section>
+
+    <section>
+        <h2>Executive Summary</h2>
+
+        {% set s = report.summary %}
+
+        <div class="grid">
+            <div class="metric">
+                <div class="metric-label">Control Pass Rate</div>
+                <div class="metric-value">
+                    {{ percentage(s.control_pass_rate) }}
+                </div>
+            </div>
+
+            <div class="metric">
+                <div class="metric-label">Assessment Completeness</div>
+                <div class="metric-value">
+                    {{ percentage(s.assessment_completeness) }}
+                </div>
+            </div>
+
+            <div class="metric">
+                <div class="metric-label">Control Instances</div>
+                <div class="metric-value">
+                    {{ s.total_control_instances }}
+                </div>
+            </div>
+
+            <div class="metric">
+                <div class="metric-label">Failed Controls</div>
+                <div class="metric-value fail">{{ s.failed }}</div>
+            </div>
+
+            <div class="metric">
+                <div class="metric-label">Assessment Scopes</div>
+                <div class="metric-value">{{ s.assessment_scopes }}</div>
+            </div>
+
+            <div class="metric">
+                <div class="metric-label">Controller Scopes</div>
+                <div class="metric-value">{{ s.domain_controllers }}</div>
+            </div>
+
+            <div class="metric">
+                <div class="metric-label">Evidence Conflicts</div>
+                <div class="metric-value">{{ s.evidence_conflicts }}</div>
+            </div>
+
+            <div class="metric">
+                <div class="metric-label">Assessment Status</div>
+                <div class="metric-value {{ 'pass' if s.is_complete else 'warning' }}">
+                    {{ 'Complete' if s.is_complete else 'Incomplete' }}
+                </div>
+            </div>
+        </div>
+
+        <p class="muted">
+            {{ s.assessed_control_instances }} of
+            {{ s.applicable_control_instances }} applicable
+            control instances were assessed.
+        </p>
+
+        <div class="table-wrapper">
+            <table>
+                <thead>
+                    <tr>
+                        <th>Control Status</th>
+                        <th>Count</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for status, count in s.status_counts.items() %}
+                    <tr>
+                        <td class="{{ status_class(status) }}">
+                            {{ status }}
+                        </td>
+                        <td>{{ count }}</td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+    </section>
+
+    <section>
+        <h2>Failed Controls by Severity</h2>
+
+        <div class="grid">
+            {% for severity, count in report.failed_severity_counts.items() %}
+            <div class="metric">
+                <div class="metric-label">{{ severity }}</div>
+                <div class="metric-value">{{ count }}</div>
+            </div>
+            {% endfor %}
+        </div>
+    </section>
+
+    <section>
+        <h2>Assessment Scope Summary</h2>
+
+        {% if report.scopes %}
+        <div class="table-wrapper">
+            <table>
+                <thead>
+                    <tr>
+                        <th>Scope</th>
+                        <th>Type</th>
+                        <th>Controls</th>
+                        <th>Passed</th>
+                        <th>Failed</th>
+                        <th>Pass Rate</th>
+                        <th>Completeness</th>
+                        <th>Status</th>
+                    </tr>
+                </thead>
+
+                <tbody>
+                    {% for scope in report.scopes %}
+                    {% set summary = scope.assessment.summary %}
+                    <tr>
+                        <td>{{ scope.display_name }}</td>
+                        <td>{{ scope.scope.scope_type }}</td>
+                        <td>{{ summary.total_controls }}</td>
+                        <td class="pass">{{ summary.passed }}</td>
+                        <td class="fail">{{ summary.failed }}</td>
+                        <td>{{ percentage(summary.control_pass_rate) }}</td>
+                        <td>{{ percentage(summary.assessment_completeness) }}</td>
+                        <td class="{{ 'pass' if summary.is_complete else 'warning' }}">
+                            {{ 'Complete' if summary.is_complete else 'Incomplete' }}
+                        </td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+        {% else %}
+        <p class="warning">No assessable evidence scopes were supplied.</p>
+        {% endif %}
+    </section>
+
+    <section>
+        <h2>Security Category Summary</h2>
+
+        <div class="table-wrapper">
+            <table>
+                <thead>
+                    <tr>
+                        <th>Category</th>
+                        <th>Total</th>
+                        <th>Passed</th>
+                        <th>Failed</th>
+                        <th>Not Assessed</th>
+                        <th>Not Applicable</th>
+                        <th>Errors</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for category, counts in report.categories.items() %}
+                    <tr>
+                        <td>{{ category }}</td>
+                        <td>{{ counts.total }}</td>
+                        <td class="pass">{{ counts.passed }}</td>
+                        <td class="fail">{{ counts.failed }}</td>
+                        <td class="warning">{{ counts.not_assessed }}</td>
+                        <td>{{ counts.not_applicable }}</td>
+                        <td>{{ counts.errors }}</td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+
+        <p class="muted">
+            Counts represent control instances across assessed scopes.
+        </p>
+    </section>
+
+    <section id="compliance-summary">
+        <h2>Compliance Mapping Summary</h2>
+
+        {% set c = report.compliance_summary %}
+
+        <p class="muted">
+            Catalog version:
+            <code>{{ c.catalog_version or 'N/A' }}</code>
+        </p>
+
+        <div class="grid">
+            <div class="metric">
+                <div class="metric-label">Supported Frameworks</div>
+                <div class="metric-value info">
+                    {{ c.frameworks | length }}
+                </div>
+            </div>
+
+            <div class="metric">
+                <div class="metric-label">Unique Security Controls</div>
+                <div class="metric-value">
+                    {{ c.unique_controls }}
+                </div>
+            </div>
+
+            <div class="metric">
+                <div class="metric-label">Unique Mapped Controls</div>
+                <div class="metric-value info">
+                    {{ c.unique_mapped_controls }}/{{ c.unique_controls }}
+                </div>
+            </div>
+
+            <div class="metric">
+                <div class="metric-label">Mapping Coverage</div>
+                <div class="metric-value info">
+                    {{ percentage(c.mapping_coverage) }}
+                </div>
+            </div>
+        </div>
+
+        <div class="notice">
+            {{ c.interpretation }}
+            Applicability reflects ADSentinel scope policy,
+            not regulatory applicability.
+        </div>
+
+        <h3>Framework Mapping Coverage</h3>
+
+        {% for framework, data in c.frameworks.items() %}
+        <div class="framework-card">
+            <h3>{{ framework }}</h3>
+
+            <p class="info">
+                {{ percentage(data.mapping_coverage) }}
+                mapping coverage
+            </p>
+
+            {% if data.mapping_coverage is not none %}
+            <div class="coverage-track"
+                 role="progressbar"
+                 aria-label="{{ framework }} mapping coverage"
+                 aria-valuemin="0"
+                 aria-valuemax="100"
+                 aria-valuenow="{{ data.mapping_coverage }}">
+                <div class="coverage-fill"
+                     style="width: {{ data.mapping_coverage }}%;">
+                </div>
+            </div>
+            {% endif %}
+
+            <div class="finding-meta">
+                <div>
+                    <strong>Unique Mapped Controls</strong><br>
+                    {{ data.unique_mapped_controls }}
+                </div>
+
+                <div>
+                    <strong>Unique Framework References</strong><br>
+                    {{ data.unique_framework_references }}
+                </div>
+
+                <div>
+                    <strong>Mapped Control Instances</strong><br>
+                    {{ data.mapped_control_instances }}
+                </div>
+
+                <div>
+                    <strong>Assessment Completeness</strong><br>
+                    {{ percentage(data.assessment_completeness) }}
+                </div>
+            </div>
+        </div>
+        {% else %}
+        <p class="warning">
+            No compliance mappings are available.
+        </p>
+        {% endfor %}
+
+        <h3>Mapped Control Assessment Status</h3>
+
+        <div class="table-wrapper">
+            <table>
+                <thead>
+                    <tr>
+                        <th>Framework</th>
+                        <th>Pass</th>
+                        <th>Fail</th>
+                        <th>Not Assessed</th>
+                        <th>Not Applicable</th>
+                        <th>Error</th>
+                        <th>Pass Rate</th>
+                        <th>Completeness</th>
+                    </tr>
+                </thead>
+
+                <tbody>
+                    {% for framework, data in c.frameworks.items() %}
+                    {% set counts = data.status_counts %}
+                    <tr>
+                        <td>{{ framework }}</td>
+                        <td class="pass">{{ counts['Pass'] }}</td>
+                        <td class="fail">{{ counts['Fail'] }}</td>
+                        <td class="warning">
+                            {{ counts['Not Assessed'] }}
+                        </td>
+                        <td>{{ counts['Not Applicable'] }}</td>
+                        <td class="fail">{{ counts['Error'] }}</td>
+                        <td>
+                            {{ percentage(data.control_pass_rate) }}
+                        </td>
+                        <td>
+                            {{ percentage(data.assessment_completeness) }}
+                        </td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+
+        <p class="muted">
+            Unique controls and framework references are
+            deduplicated across assessment scopes.
+            Status counts represent mapped control instances.
+            A control may support multiple frameworks.
+        </p>
+    </section>
+
+    <section>
+        <h2>Evidence Normalization</h2>
+
+        {% for scope in report.scopes %}
+        {% set n = scope.normalization %}
+
+        <details>
+            <summary>{{ scope.display_name }}</summary>
+
+            <div class="grid">
+                <div class="metric">
+                    <div class="metric-label">Fields</div>
+                    <div class="metric-value">{{ n.total_fields }}</div>
+                </div>
+                <div class="metric">
+                    <div class="metric-label">Resolved</div>
+                    <div class="metric-value">{{ n.resolved_fields }}</div>
+                </div>
+                <div class="metric">
+                    <div class="metric-label">Conflicts</div>
+                    <div class="metric-value">{{ n.conflicting_fields }}</div>
+                </div>
+                <div class="metric">
+                    <div class="metric-label">Unavailable</div>
+                    <div class="metric-value">{{ n.unavailable_fields }}</div>
+                </div>
+            </div>
+
+            <h3>Collection References</h3>
+
+            {% for collection_id in n.collection_ids %}
+            <p><code>{{ collection_id }}</code></p>
+            {% endfor %}
+
+
+            <h3>Evidence Provenance</h3>
+
+            <p class="muted">
+                Retained fingerprints identify imported evidence
+                content but do not independently establish
+                its authenticity.
+            </p>
+
+            {% for collection in n.provenance %}
+            <details class="evidence-provenance">
+                <summary>
+                    {{ collection.collector_id }}
+                    — {{ collection.collection_id }}
+                </summary>
+
+                <div class="finding-meta">
+                    <div>
+                        <strong>Collection ID</strong><br>
+                        <code>{{ collection.collection_id }}</code>
+                    </div>
+                    <div>
+                        <strong>Collector</strong><br>
+                        {{ collection.collector_id }}
+                    </div>
+                    <div>
+                        <strong>Collection Timestamp</strong><br>
+                        {{ collection.timestamp }}
+                    </div>
+                </div>
+
+                {% for evidence in collection.evidence %}
+                <details>
+                    <summary>
+                        {{ evidence.source }}
+                        — {{ evidence.status }}
+                    </summary>
+
+                    <p>{{ evidence.description }}</p>
+
+                    <div class="finding-meta">
+                        <div>
+                            <strong>Evidence ID</strong><br>
+                            <code>{{ evidence.evidence_id }}</code>
+                        </div>
+                        <div>
+                            <strong>Evidence Source</strong><br>
+                            {{ evidence.source }}
+                        </div>
+                        <div>
+                            <strong>Recorded At</strong><br>
+                            {{ evidence.recorded_at }}
+                        </div>
+                        <div>
+                            <strong>Collection Status</strong><br>
+                            {{ evidence.status }}
+                        </div>
+                    </div>
+
+                    <p><strong>SHA-256 Fingerprint</strong></p>
+                    <p>
+                        <code>{{ evidence.sha256 or 'Unavailable' }}</code>
+                    </p>
+
+                    {% if evidence.limitations %}
+                    <h3>Evidence Limitations</h3>
+                    <ul>
+                        {% for limitation in evidence.limitations %}
+                        <li>{{ limitation }}</li>
+                        {% endfor %}
+                    </ul>
+                    {% endif %}
+                </details>
+                {% endfor %}
+
+                {% if collection.warnings %}
+                <h3>Collection Warnings</h3>
+                <ul class="warning">
+                    {% for warning in collection.warnings %}
+                    <li>{{ warning }}</li>
+                    {% endfor %}
+                </ul>
+                {% endif %}
+            </details>
+            {% else %}
+            <p class="warning">
+                No retained provenance metadata is available
+                for this scope.
+            </p>
+            {% endfor %}
+
+            <h3>Configuration Observations</h3>
+
+            {% for observation in n.observations %}
+            <details>
+                <summary>
+                    {{ observation.field_path }}
+                    — {{ observation.status }}
+                </summary>
+
+                <p>
+                    <strong>Resolved value:</strong>
+                    <code>{{ observation.resolved_value | tojson }}</code>
+                </p>
+
+                <p>{{ observation.reason }}</p>
+
+                {% for evidence in observation.observations %}
+                <div class="finding-meta">
+                    <div>
+                        <strong>Value</strong><br>
+                        <code>{{ evidence.value | tojson }}</code>
+                    </div>
+                    <div>
+                        <strong>Collector</strong><br>
+                        {{ evidence.collector_id }}
+                    </div>
+                    <div>
+                        <strong>Evidence ID</strong><br>
+                        <code>{{ evidence.evidence_id }}</code>
+                    </div>
+                    <div>
+                        <strong>Collection ID</strong><br>
+                        <code>{{ evidence.collection_id }}</code>
+                    </div>
+                    <div>
+                        <strong>Evidence Reference</strong><br>
+                        {% if evidence.evidence_reference %}
+                        <code>{{ evidence.evidence_reference }}</code>
+                        {% else %}
+                        <span class="muted">Not supplied</span>
+                        {% endif %}
+                    </div>
+                </div>
+                {% endfor %}
+            </details>
+            {% endfor %}
+        </details>
+        {% endfor %}
+    </section>
+
+    <section>
+        <h2>Evidence Conflicts</h2>
+
+        {% if s.evidence_conflicts == 0 %}
+        <p class="muted">
+            No conflicting observations were detected
+            in the supplied evidence.
+        </p>
+        {% endif %}
+
+        {% for scope in report.scopes %}
+            {% for conflict in scope.conflicts %}
+            <details class="finding" data-status="Fail">
+                <summary>
+                    {{ scope.display_name }} —
+                    {{ conflict.field_path }}
+                </summary>
+
+                <p>{{ conflict.reason }}</p>
+
+                {% for evidence in conflict.observations %}
+                <p>
+                    <code>{{ evidence.value | tojson }}</code>
+                    — {{ evidence.collector_id }}
+                    — <code>{{ evidence.evidence_id }}</code>
+                </p>
+                {% endfor %}
+            </details>
+            {% endfor %}
+        {% endfor %}
+    </section>
+
+    <section>
+        <h2>Detailed Security Findings</h2>
+
+        {% for scope in report.scopes %}
+        <details open>
+            <summary>
+                {{ scope.display_name }}
+                — {{ scope.assessment.findings | length }} controls
+            </summary>
+
+            {% for finding in scope.assessment.findings %}
+            <details class="finding"
+                     data-status="{{ finding.status }}">
+                <summary>
+                    <code>{{ finding.finding_id }}</code>
+                    — {{ finding.title }}
+                    — <span class="{{ status_class(finding.status) }}">
+                        {{ finding.status }}
+                    </span>
+                </summary>
+
+                <p>{{ finding.description }}</p>
+
+                <div class="finding-meta">
+                    <div>
+                        <strong>Severity</strong><br>
+                        {{ finding.severity }}
+                    </div>
+                    <div>
+                        <strong>Category</strong><br>
+                        {{ finding.category }}
+                    </div>
+                    <div>
+                        <strong>Assessment Method</strong><br>
+                        {{ finding.assessment_method }}
+                    </div>
+                    <div>
+                        <strong>Observed Value</strong><br>
+                        <code>{{ finding.observed_value | tojson }}</code>
+                    </div>
+                    <div>
+                        <strong>Expected Value</strong><br>
+                        <code>{{ finding.expected_value | tojson }}</code>
+                    </div>
+                </div>
+
+                {% if finding.evidence_reference %}
+                <p>
+                    <strong>Evidence Reference:</strong>
+                    {{ finding.evidence_reference }}
+                </p>
+                {% endif %}
+
+                {% if finding.impact %}
+                <h3>Impact</h3>
+                <p>{{ finding.impact }}</p>
+                {% endif %}
+
+                {% if finding.remediation %}
+                <h3>Remediation</h3>
+                <p>{{ finding.remediation }}</p>
+                {% endif %}
+
+                {% if finding.verification %}
+                <h3>Verification</h3>
+                <p>{{ finding.verification }}</p>
+                {% endif %}
+
+                {% if finding.compliance %}
+                <h3>Compliance References</h3>
+
+                <p class="muted">
+                    Draft supporting references.
+                    The finding status is not a regulatory
+                    compliance verdict.
+                </p>
+
+                {% for reference in finding.compliance %}
+                <details class="compliance-reference">
+                    <summary>
+                        {{ reference.framework }}
+                        — {{ reference.control_id }}
+                    </summary>
+
+                    <p>{{ reference.description }}</p>
+
+                    <div class="finding-meta">
+                        <div>
+                            <strong>Framework</strong><br>
+                            {{ reference.framework }}
+                        </div>
+
+                        <div>
+                            <strong>Control Reference</strong><br>
+                            <code>{{ reference.control_id }}</code>
+                        </div>
+
+                        <div>
+                            <strong>Mapping Relationship</strong><br>
+                            {{ reference.relationship }}
+                        </div>
+                    </div>
+
+                    {% if reference.source %}
+                    <p>
+                        <strong>Reference Source:</strong><br>
+                        <code>{{ reference.source }}</code>
+                    </p>
+                    {% endif %}
+                </details>
+                {% endfor %}
+                {% endif %}
+            </details>
+            {% endfor %}
+        </details>
+        {% endfor %}
+    </section>
+
+    <section>
+        <h2>Unknown-Scope Evidence</h2>
+
+        {% if not report.unknown_collections %}
+        <p class="muted">No unknown-scope collections.</p>
+        {% endif %}
+
+        {% for collection in report.unknown_collections %}
+        <details>
+            <summary>{{ collection.collection_id }}</summary>
+
+            <p>Collector: {{ collection.collector_id }}</p>
+
+            {% for evidence in collection.evidence %}
+            <p>Evidence ID: <code>{{ evidence.evidence_id }}</code></p>
+            <p>SHA-256: <code>{{ evidence.sha256 or 'Unavailable' }}</code></p>
+            <p>Status: {{ evidence.status }}</p>
+            {% endfor %}
+
+            {% for warning in collection.warnings %}
+            <p class="warning">{{ warning }}</p>
+            {% endfor %}
+        </details>
+        {% endfor %}
+    </section>
+
+    <section>
+        <h2>Assessment Limitations</h2>
+
+        {% if report.unclassified_controls %}
+        <h3>Unclassified Controls</h3>
+
+        {% for control in report.unclassified_controls %}
+        <p><code>{{ control }}</code></p>
+        {% endfor %}
+        {% endif %}
+
+        <ul>
+            {% for limitation in report.limitations %}
+            <li>{{ limitation }}</li>
+            {% endfor %}
+        </ul>
+    </section>
+
+</main>
+
+<footer>
+    <p>ADSentinel | Active Directory Security Posture Management</p>
+    <p>By {{ report.author }} | Report schema {{ report.report_version }}</p>
+    <p>Contains potentially sensitive configuration information.</p>
+</footer>
+
+</body>
+</html>

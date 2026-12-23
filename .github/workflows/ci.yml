@@ -1,0 +1,30 @@
+name: Offline assessment regression
+on:
+  push:
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  regression:
+    runs-on: ubuntu-latest
+    strategy:
+      matrix:
+        python-version: ['3.12', '3.13']
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: ${{ matrix.python-version }}
+      - name: Install pinned test dependencies
+        run: |
+          python -m pip install -r release/requirements-runtime.txt -r release/requirements-dev.txt
+          python -m pip install --no-deps .
+          python -m pip check
+      - name: Lint
+        run: ruff check adsentinel tests scripts
+      - name: Regression tests
+        run: python -m pytest -q --cov=adsentinel --cov-branch
+      - name: Installed package acceptance
+        run: python scripts/acceptance_check.py

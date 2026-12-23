@@ -1,0 +1,15 @@
+{
+    "schema_version": "1.0",
+    "domain": "lab.example.com",
+    "password_policy": {
+        "minimum_password_length": 14,
+        "password_history_count": 24,
+        "complexity_enabled": true,
+        "reversible_encryption_enabled": false
+    },
+    "account_lockout_policy": {
+        "lockout_threshold": 10,
+        "lockout_duration_minutes": 15,
+        "reset_counter_minutes": 15
+    }
+}

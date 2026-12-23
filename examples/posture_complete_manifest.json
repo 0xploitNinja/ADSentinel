@@ -1,0 +1,30 @@
+{
+    "configuration": {
+        "schema_version": "1.0",
+        "mode": "offline",
+        "scope": {
+            "domain": "lab.example.com",
+            "authorization_reference": "LAB-TEST-001"
+        },
+        "access_policy": {
+            "mode": "administrator_export",
+            "authorization_reference": "LAB-TEST-001",
+            "read_only": true,
+            "least_privilege": true,
+            "credential_storage_allowed": false
+        },
+        "sources": [
+            {
+                "source": "linux_export",
+                "path": "tests/fixtures/expanded_assurance_configuration.json",
+                "platform": "linux"
+            }
+        ]
+    },
+    "evidence_scopes": [
+        {
+            "scope_type": "domain",
+            "domain": "lab.example.com"
+        }
+    ]
+}

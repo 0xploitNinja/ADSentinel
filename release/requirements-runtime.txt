@@ -1,0 +1,15 @@
+# Linux x86-64 release dependency set (Python 3.12/3.13)
+annotated-doc==0.0.7
+annotated-types==0.8.0
+Jinja2==3.1.6
+markdown-it-py==4.4.0
+MarkupSafe==3.0.4
+mdurl==0.1.2
+pydantic==2.14.4
+pydantic-core==2.50.5
+Pygments==2.21.0
+rich==14.3.4
+shellingham==1.5.4
+typer==0.29.5
+typing-extensions==4.16.0
+typing-inspection==0.4.5

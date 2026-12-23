@@ -1,0 +1,149 @@
+{
+    "schema_version": "1.0",
+    "domain": "lab.example.com",
+    "password_policy": {
+        "minimum_password_length": 14,
+        "password_history_count": 24,
+        "complexity_enabled": true,
+        "reversible_encryption_enabled": false
+    },
+    "account_lockout_policy": {
+        "lockout_threshold": 10,
+        "lockout_duration_minutes": 15,
+        "reset_counter_minutes": 15
+    },
+    "password_age_policy": {
+        "minimum_password_age_days": 1,
+        "maximum_password_age_days": 90
+    },
+    "account_governance": {
+        "ownership_documented": true,
+        "access_reviews_performed": true,
+        "inactive_accounts_reviewed": true,
+        "deprovisioning_verified": true,
+        "expiration_policy_documented": true,
+        "password_exceptions_reviewed": true,
+        "shared_accounts_governed": true,
+        "provisioning_approved": true,
+        "evidence_references": {
+            "ownership_documented": "LAB-EVIDENCE-001",
+            "access_reviews_performed": "LAB-EVIDENCE-002",
+            "inactive_accounts_reviewed": "LAB-EVIDENCE-003",
+            "deprovisioning_verified": "LAB-EVIDENCE-004",
+            "expiration_policy_documented": "LAB-EVIDENCE-005",
+            "password_exceptions_reviewed": "LAB-EVIDENCE-006",
+            "shared_accounts_governed": "LAB-EVIDENCE-007",
+            "provisioning_approved": "LAB-EVIDENCE-008"
+        }
+    },
+    "privileged_access": {
+        "privileged_access_authorized": true,
+        "privileged_access_reviewed": true,
+        "administrative_accounts_separated": true,
+        "least_privilege_reviewed": true,
+        "emergency_access_governed": true,
+        "privileged_sessions_monitored": true,
+        "privileged_access_revoked": true,
+        "evidence_references": {
+            "privileged_access_authorized": "LAB-PRV-EVIDENCE-001",
+            "privileged_access_reviewed": "LAB-PRV-EVIDENCE-002",
+            "administrative_accounts_separated": "LAB-PRV-EVIDENCE-003",
+            "least_privilege_reviewed": "LAB-PRV-EVIDENCE-004",
+            "emergency_access_governed": "LAB-PRV-EVIDENCE-005",
+            "privileged_sessions_monitored": "LAB-PRV-EVIDENCE-006",
+            "privileged_access_revoked": "LAB-PRV-EVIDENCE-007"
+        }
+    },
+    "service_accounts": {
+        "service_account_ownership_documented": true,
+        "managed_service_accounts_adopted": true,
+        "credential_rotation_verified": true,
+        "service_account_least_privilege_reviewed": true,
+        "service_account_lifecycle_reviewed": true,
+        "evidence_references": {
+            "service_account_ownership_documented": "LAB-SVC-EVIDENCE-001",
+            "managed_service_accounts_adopted": "LAB-SVC-EVIDENCE-002",
+            "credential_rotation_verified": "LAB-SVC-EVIDENCE-003",
+            "service_account_least_privilege_reviewed": "LAB-SVC-EVIDENCE-004",
+            "service_account_lifecycle_reviewed": "LAB-SVC-EVIDENCE-005"
+        }
+    },
+    "authentication": {
+        "ldap_signing_enforced": true,
+        "ldap_channel_binding_enforced": true,
+        "ntlm_restriction_policy_enabled": true,
+        "kerberos_modern_encryption_required": true,
+        "smb_signing_required": true,
+        "smbv1_enabled": false
+    },
+    "domain_controller": {
+        "security_patch_compliant": true,
+        "endpoint_protection_enforced": true,
+        "host_firewall_enforced": true,
+        "administrative_access_restricted": true,
+        "backup_recovery_verified": true,
+        "evidence_references": {
+            "backup_recovery_verified": "LAB-DC-BACKUP-001"
+        }
+    },
+    "group_policy": {
+        "gpo_changes_authorized": true,
+        "gpo_permissions_reviewed": true,
+        "gpo_security_baseline_verified": true,
+        "gpo_backups_verified": true,
+        "gpo_lifecycle_reviewed": true,
+        "evidence_references": {
+            "gpo_changes_authorized": "LAB-GPO-EVIDENCE-001",
+            "gpo_permissions_reviewed": "LAB-GPO-EVIDENCE-002",
+            "gpo_security_baseline_verified": "LAB-GPO-EVIDENCE-003",
+            "gpo_backups_verified": "LAB-GPO-EVIDENCE-004",
+            "gpo_lifecycle_reviewed": "LAB-GPO-EVIDENCE-005"
+        }
+    },
+    "audit_logging": {
+        "advanced_audit_policy_enforced": true,
+        "centralized_log_collection_enabled": true,
+        "security_log_retention_days": 90,
+        "security_monitoring_reviewed": true,
+        "evidence_references": {
+            "advanced_audit_policy_enforced": "LAB-LOG-EVIDENCE-001",
+            "centralized_log_collection_enabled": "LAB-LOG-EVIDENCE-002",
+            "security_log_retention_days": "LAB-LOG-EVIDENCE-003",
+            "security_monitoring_reviewed": "LAB-LOG-EVIDENCE-004"
+        }
+    },
+    "certificate_services": {
+        "ca_inventory_documented": true,
+        "certificate_templates_reviewed": true,
+        "enrollment_authorization_reviewed": true,
+        "certificate_issuance_policy_reviewed": true,
+        "ca_administrative_access_reviewed": true,
+        "certificate_authentication_policy_reviewed": true,
+        "certificate_mapping_policy_reviewed": true,
+        "enrollment_transport_security_verified": true,
+        "ca_private_key_protection_verified": true,
+        "cryptographic_baseline_verified": true,
+        "certificate_validity_policy_reviewed": true,
+        "certificate_revocation_verified": true,
+        "ca_audit_logging_verified": true,
+        "ca_backup_recovery_verified": true,
+        "certificate_lifecycle_reviewed": true,
+        "evidence_references": {
+            "ca_inventory_documented": "LAB-CS-EVIDENCE-001",
+            "certificate_templates_reviewed": "LAB-CS-EVIDENCE-002",
+            "enrollment_authorization_reviewed": "LAB-CS-EVIDENCE-003",
+            "certificate_issuance_policy_reviewed": "LAB-CS-EVIDENCE-004",
+            "ca_administrative_access_reviewed": "LAB-CS-EVIDENCE-005",
+            "certificate_authentication_policy_reviewed": "LAB-CS-EVIDENCE-006",
+            "certificate_mapping_policy_reviewed": "LAB-CS-EVIDENCE-007",
+            "enrollment_transport_security_verified": "LAB-CS-EVIDENCE-008",
+            "ca_private_key_protection_verified": "LAB-CS-EVIDENCE-009",
+            "cryptographic_baseline_verified": "LAB-CS-EVIDENCE-010",
+            "certificate_validity_policy_reviewed": "LAB-CS-EVIDENCE-011",
+            "certificate_revocation_verified": "LAB-CS-EVIDENCE-012",
+            "ca_audit_logging_verified": "LAB-CS-EVIDENCE-013",
+            "ca_backup_recovery_verified": "LAB-CS-EVIDENCE-014",
+            "certificate_lifecycle_reviewed": "LAB-CS-EVIDENCE-015"
+        }
+    }
+}

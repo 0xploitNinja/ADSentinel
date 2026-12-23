@@ -1,0 +1,909 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy"
+      content="default-src 'none'; style-src 'unsafe-inline';
+               base-uri 'none'; form-action 'none'; script-src 'sha256-{{ filter_script_hash }}'">
+
+<title>ADSentinel Security Assessment — {{ report.domain }}</title>
+
+<style>
+:root {
+    color-scheme: dark;
+    --bg: #0b0f14;
+    --surface: #131921;
+    --surface2: #1a2130;
+    --border: #252d3a;
+    --border-light: #2d3748;
+    --text: #e2e8f0;
+    --muted: #8899aa;
+    --accent: #38bdf8;
+    --green: #34d399;
+    --red: #f87171;
+    --orange: #fb923c;
+    --yellow: #fbbf24;
+    --critical-bg: rgba(248,113,113,0.08);
+    --high-bg: rgba(251,146,60,0.08);
+    --medium-bg: rgba(251,191,36,0.08);
+    --low-bg: rgba(148,163,184,0.06);
+}
+
+* { box-sizing: border-box; margin: 0; }
+html { scroll-behavior: smooth; }
+
+body {
+    background: var(--bg);
+    color: var(--text);
+    font-family: 'Inter', 'SF Pro Display', system-ui, -apple-system, sans-serif;
+    line-height: 1.65;
+    font-size: 14px;
+}
+
+main {
+    max-width: 1280px;
+    margin: auto;
+    padding: 40px 32px;
+}
+
+/* ---- Header ---- */
+.report-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 32px 0;
+    border-bottom: 1px solid var(--border);
+    margin-bottom: 40px;
+}
+
+.report-header h1 {
+    font-size: 1.75rem;
+    font-weight: 700;
+    color: var(--accent);
+    letter-spacing: -0.5px;
+}
+
+.report-header h1 span {
+    color: var(--text);
+    font-weight: 400;
+}
+
+.report-meta {
+    display: flex;
+    gap: 32px;
+    font-size: 0.85rem;
+    color: var(--muted);
+}
+
+.report-meta dt { font-weight: 600; color: var(--text); }
+.report-meta dd { margin: 0; }
+
+/* ---- Sections ---- */
+.section {
+    margin-bottom: 48px;
+}
+
+.section-title {
+    font-size: 1.1rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 1.5px;
+    color: var(--muted);
+    margin-bottom: 20px;
+    padding-bottom: 10px;
+    border-bottom: 2px solid var(--border);
+}
+
+/* ---- Score ring ---- */
+.score-ring-container {
+    display: flex;
+    align-items: center;
+    gap: 48px;
+    padding: 32px;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 16px;
+}
+
+.score-ring {
+    position: relative;
+    width: 160px;
+    height: 160px;
+    flex-shrink: 0;
+}
+
+.score-ring svg {
+    width: 100%;
+    height: 100%;
+    transform: rotate(-90deg);
+}
+
+.score-ring-text {
+    position: absolute;
+    inset: 0;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    font-weight: 700;
+}
+
+.score-ring-text .pct { font-size: 1.75rem; color: var(--text); }
+.score-ring-text .label { font-size: 0.75rem; color: var(--muted); text-transform: uppercase; letter-spacing: 1px; }
+
+.score-details {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 16px 48px;
+    flex: 1;
+}
+
+.score-item .value { font-size: 1.5rem; font-weight: 700; }
+.score-item .label { font-size: 0.8rem; color: var(--muted); }
+
+/* ---- Severity bar ---- */
+.severity-bar-container {
+    padding: 24px;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    margin-top: 20px;
+}
+
+.severity-bar {
+    display: flex;
+    height: 12px;
+    border-radius: 6px;
+    overflow: hidden;
+    background: var(--border);
+    margin: 12px 0 16px;
+}
+
+.severity-bar div {
+    height: 100%;
+    transition: width 0.3s;
+}
+
+.severity-legend {
+    display: flex;
+    gap: 24px;
+    font-size: 0.85rem;
+}
+
+.severity-legend span {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+}
+
+.severity-legend .dot {
+    width: 10px;
+    height: 10px;
+    border-radius: 50%;
+    display: inline-block;
+}
+
+/* ---- Cards / Metrics ---- */
+.card-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 12px;
+}
+
+.card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 20px;
+}
+
+.card .value { font-size: 1.8rem; font-weight: 700; }
+.card .label { font-size: 0.8rem; color: var(--muted); margin-top: 2px; }
+
+/* ---- Tables ---- */
+.table-wrap {
+    overflow-x: auto;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+}
+
+table { width: 100%; border-collapse: collapse; }
+th, td { padding: 12px 16px; text-align: left; }
+th { color: var(--muted); font-size: 0.8rem; text-transform: uppercase; letter-spacing: 0.5px; border-bottom: 1px solid var(--border); }
+td { border-bottom: 1px solid var(--border); font-size: 0.9rem; }
+tbody tr:last-child td { border-bottom: none; }
+tbody tr:hover { background: rgba(56,189,248,0.03); }
+
+/* Clickable finding IDs in the failed controls table */
+.finding-link {
+    color: var(--accent);
+    text-decoration: none;
+    font-family: 'JetBrains Mono', 'SF Mono', monospace;
+    font-size: 0.85rem;
+}
+.finding-link:hover { text-decoration: underline; }
+
+/* ---- Severity badges ---- */
+.badge {
+    display: inline-block;
+    padding: 2px 10px;
+    border-radius: 20px;
+    font-size: 0.75rem;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+}
+.badge-critical { background: var(--critical-bg); color: var(--red); }
+.badge-high { background: var(--high-bg); color: var(--orange); }
+.badge-medium { background: var(--medium-bg); color: var(--yellow); }
+.badge-low { background: var(--low-bg); color: var(--muted); }
+.badge-informational { background: var(--low-bg); color: var(--muted); }
+
+/* ---- Findings ---- */
+.filters {
+    display: grid;
+    grid-template-columns: 2fr 1fr 1fr 1fr auto;
+    gap: 10px;
+    margin-bottom: 16px;
+}
+
+.filters input,
+.filters select,
+.filters button {
+    width: 100%;
+    padding: 10px 14px;
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    background: var(--surface);
+    color: var(--text);
+    font: inherit;
+    font-size: 0.9rem;
+}
+
+.filters input:focus,
+.filters select:focus {
+    outline: none;
+    border-color: var(--accent);
+    box-shadow: 0 0 0 3px rgba(56,189,248,0.15);
+}
+
+.filters button {
+    cursor: pointer;
+    background: var(--surface2);
+    transition: background 0.2s;
+}
+.filters button:hover { background: var(--border); }
+
+.finding-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    margin-bottom: 6px;
+    overflow: hidden;
+    transition: border-color 0.2s;
+}
+
+.finding-card:hover {
+    border-color: var(--border-light);
+}
+
+.finding-card[open] {
+    border-color: var(--border-light);
+}
+
+.finding-card > summary {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 14px 20px;
+    cursor: pointer;
+    list-style: none;
+    user-select: none;
+}
+
+.finding-card > summary::-webkit-details-marker,
+.finding-card > summary::marker { display: none; content: ""; }
+
+.finding-card > summary .chevron {
+    width: 16px;
+    height: 16px;
+    color: var(--muted);
+    transition: transform 0.2s;
+    flex-shrink: 0;
+}
+
+.finding-card[open] > summary .chevron {
+    transform: rotate(90deg);
+}
+
+.finding-card .fid {
+    font-family: 'JetBrains Mono', 'SF Mono', monospace;
+    font-size: 0.8rem;
+    color: var(--muted);
+    min-width: 110px;
+}
+
+.finding-card .ftitle {
+    flex: 1;
+    font-weight: 600;
+    font-size: 0.95rem;
+}
+
+.finding-card .fstatus {
+    font-weight: 700;
+    font-size: 0.85rem;
+    min-width: 50px;
+    text-align: right;
+}
+
+.pass { color: var(--green); }
+.fail, .error { color: var(--red); }
+.not-assessed { color: var(--yellow); }
+.not-applicable { color: var(--muted); }
+
+.finding-body {
+    padding: 0 20px 20px 48px;
+    font-size: 0.9rem;
+}
+
+.finding-body .desc {
+    margin-bottom: 16px;
+    color: var(--text);
+    line-height: 1.7;
+}
+
+.finding-body .meta-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 10px;
+    margin-bottom: 16px;
+}
+
+.finding-body .meta-item {
+    background: var(--bg);
+    padding: 10px 14px;
+    border-radius: 8px;
+    border: 1px solid var(--border);
+}
+
+.finding-body .meta-label {
+    font-size: 0.75rem;
+    color: var(--muted);
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    margin-bottom: 4px;
+}
+
+.finding-body .meta-value {
+    font-family: 'JetBrains Mono', 'SF Mono', monospace;
+    font-size: 0.85rem;
+    word-break: break-all;
+}
+
+.finding-body .impact-box {
+    background: var(--critical-bg);
+    border: 1px solid rgba(248,113,113,0.2);
+    border-radius: 8px;
+    padding: 12px 16px;
+    margin-bottom: 16px;
+}
+
+.finding-body .impact-box strong {
+    color: var(--red);
+    font-size: 0.8rem;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+}
+
+.finding-body .remediation-box {
+    background: var(--bg);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 16px;
+    margin-bottom: 12px;
+}
+
+.finding-body .remediation-box strong {
+    color: var(--green);
+    font-size: 0.8rem;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    display: block;
+    margin-bottom: 8px;
+}
+
+.finding-body .remediation-box pre {
+    white-space: pre-wrap;
+    overflow-wrap: anywhere;
+    font-family: 'JetBrains Mono', 'SF Mono', monospace;
+    font-size: 0.85rem;
+    line-height: 1.8;
+    margin: 0;
+}
+
+.finding-body .verification {
+    font-size: 0.85rem;
+    color: var(--muted);
+    margin-bottom: 12px;
+}
+
+.compliance-chips {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+}
+
+.compliance-chip {
+    display: inline-block;
+    padding: 3px 10px;
+    border-radius: 6px;
+    background: var(--surface2);
+    border: 1px solid var(--border);
+    font-size: 0.75rem;
+    color: var(--muted);
+}
+
+/* ---- Footer ---- */
+.report-footer {
+    margin-top: 48px;
+    padding: 24px 0;
+    border-top: 1px solid var(--border);
+    display: flex;
+    justify-content: space-between;
+    color: var(--muted);
+    font-size: 0.8rem;
+}
+
+/* Counter */
+#finding-counter {
+    font-size: 0.85rem;
+    color: var(--muted);
+    margin-bottom: 12px;
+}
+
+[hidden] { display: none !important; }
+
+/* ---- Responsive ---- */
+@media (max-width: 768px) {
+    main { padding: 20px 16px; }
+    .report-header { flex-direction: column; gap: 16px; align-items: flex-start; }
+    .report-meta { flex-direction: column; gap: 8px; }
+    .score-ring-container { flex-direction: column; gap: 24px; }
+    .filters { grid-template-columns: 1fr; }
+    .finding-body { padding-left: 20px; }
+}
+
+/* ---- Print ---- */
+@media print {
+    :root {
+        --bg: white; --surface: white; --surface2: #f8f9fa;
+        --border: #dee2e6; --border-light: #ced4da;
+        --text: #212529; --muted: #6c757d; --accent: #0d6efd;
+        --green: #198754; --red: #dc3545; --orange: #fd7e14; --yellow: #ffc107;
+        --critical-bg: rgba(220,53,69,0.05); --high-bg: rgba(253,126,20,0.05);
+        --medium-bg: rgba(255,193,7,0.05); --low-bg: rgba(108,117,125,0.05);
+    }
+    main { padding: 0; }
+    .finding-card { break-inside: avoid; }
+    .card { break-inside: avoid; }
+    .filters, #finding-counter, .filters + p { display: none; }
+    .finding-card[hidden] { display: block !important; }
+}
+</style>
+</head>
+
+<body>
+<main>
+
+<!-- ============ HEADER ============ -->
+<div class="report-header">
+    <div>
+        <h1>ADSentinel <span>Security Assessment</span></h1>
+        <div style="color:var(--muted);margin-top:4px;font-size:0.9rem">Active Directory Security Posture Report</div>
+    </div>
+    <div class="report-meta">
+        <dl>
+            <dt>Domain</dt>
+            <dd>{{ report.domain }}</dd>
+        </dl>
+        <dl>
+            <dt>Assessment ID</dt>
+            <dd style="font-family:monospace;font-size:0.8rem">{{ report.assessment_id }}</dd>
+        </dl>
+        <dl>
+            <dt>Generated</dt>
+            <dd>{{ report.timestamp }}</dd>
+        </dl>
+        <dl>
+            <dt>Status</dt>
+            <dd>
+                {% if report.summary.is_complete %}
+                    <span class="pass">Complete</span>
+                {% else %}
+                    <span class="not-assessed">Incomplete</span>
+                {% endif %}
+            </dd>
+        </dl>
+    </div>
+</div>
+
+<!-- ============ EXECUTIVE SUMMARY ============ -->
+<div class="section">
+    <div class="section-title">Executive Summary</div>
+
+    <div class="score-ring-container">
+        <div class="score-ring">
+            {% set rate = report.summary.control_pass_rate | default(0) | float %}
+            {% set dash = (rate / 100 * 408) | int %}
+            <svg viewBox="0 0 140 140">
+                <circle cx="70" cy="70" r="65" fill="none" stroke="var(--border)" stroke-width="8"/>
+                <circle cx="70" cy="70" r="65" fill="none"
+                    stroke="{% if rate >= 80 %}var(--green){% elif rate >= 60 %}var(--yellow){% else %}var(--red){% endif %}"
+                    stroke-width="8"
+                    stroke-dasharray="{{ dash }} 408"
+                    stroke-linecap="round"/>
+            </svg>
+            <div class="score-ring-text">
+                <span class="pct">{% if report.summary.control_pass_rate is not none %}{{ fmt_pct(report.summary.control_pass_rate) }}{% else %}N/A{% endif %}</span>
+                <span class="label">Pass Rate</span>
+            </div>
+        </div>
+
+        <div class="score-details">
+            <div class="score-item">
+                <div class="value" style="color:var(--green)">{{ report.summary.passed }}</div>
+                <div class="label">Passed</div>
+            </div>
+            <div class="score-item">
+                <div class="value" style="color:var(--red)">{{ report.summary.failed }}</div>
+                <div class="label">Failed</div>
+            </div>
+            <div class="score-item">
+                <div class="value">{{ report.summary.total_controls }}</div>
+                <div class="label">Total Controls</div>
+            </div>
+            <div class="score-item">
+                <div class="value">
+                    {% if report.summary.assessment_completeness is not none %}
+                        {{ fmt_pct(report.summary.assessment_completeness) }}
+                    {% else %}N/A{% endif %}
+                </div>
+                <div class="label">Completeness</div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Severity Distribution Bar -->
+    {% set sev_counts = report.failed_severity_counts %}
+    {% set total_failed = report.summary.failed %}
+    {% if total_failed > 0 %}
+    <div class="severity-bar-container">
+        <div style="font-weight:600;font-size:0.9rem;margin-bottom:4px">Failed Controls by Severity</div>
+        <div class="severity-bar">
+            {% for sev, cnt in sev_counts.items() %}
+            {% if cnt > 0 %}
+            <div style="width:{{ (cnt / total_failed * 100) | round(1) }}%;background:{% if sev == 'Critical' %}var(--red){% elif sev == 'High' %}var(--orange){% elif sev == 'Medium' %}var(--yellow){% else %}var(--muted){% endif %}"></div>
+            {% endif %}
+            {% endfor %}
+        </div>
+        <div class="severity-legend">
+            {% for sev, cnt in sev_counts.items() %}
+            {% if cnt > 0 %}
+            <span>
+                <span class="dot" style="background:{% if sev == 'Critical' %}var(--red){% elif sev == 'High' %}var(--orange){% elif sev == 'Medium' %}var(--yellow){% else %}var(--muted){% endif %}"></span>
+                {{ sev }}: {{ cnt }}
+            </span>
+            {% endif %}
+            {% endfor %}
+        </div>
+    </div>
+    {% endif %}
+</div>
+
+<!-- ============ FAILED CONTROLS TABLE ============ -->
+{% if report.summary.failed > 0 %}
+<div class="section">
+    <div class="section-title">Failed Controls</div>
+
+    <div class="table-wrap">
+        <table>
+            <thead>
+                <tr>
+                    <th>ID</th>
+                    <th>Finding</th>
+                    <th>Severity</th>
+                    <th>Category</th>
+                    <th>Frameworks</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for finding in report.findings %}
+                {% if finding.status == 'Fail' %}
+                <tr>
+                    <td><a class="finding-link" href="#finding-{{ finding.finding_id }}">{{ finding.finding_id }}</a></td>
+                    <td style="font-weight:600">{{ finding.title }}</td>
+                    <td><span class="badge badge-{{ finding.severity | lower }}">{{ finding.severity }}</span></td>
+                    <td style="color:var(--muted);font-size:0.85rem">{{ finding.category }}</td>
+                    <td style="font-size:0.8rem;color:var(--muted)">
+                        {% if finding.compliance %}
+                            {{ finding.compliance | map(attribute='framework') | unique | join(', ') }}
+                        {% else %}—{% endif %}
+                    </td>
+                </tr>
+                {% endif %}
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+</div>
+{% endif %}
+
+<!-- ============ NOT APPLICABLE SERVICES ============ -->
+{% set na_findings = report.findings | selectattr('status', 'equalto', 'Not Applicable') | list %}
+{% if na_findings %}
+<div class="section">
+    <div class="section-title">Not Applicable Services</div>
+
+    <div style="background:var(--surface);border:1px solid var(--border);border-radius:12px;padding:20px">
+        <p style="color:var(--muted);font-size:0.9rem;margin-bottom:12px">
+            The following controls were marked <strong>Not Applicable</strong> because
+            the corresponding service was not detected in this environment.
+        </p>
+        <div class="table-wrap" style="border:none">
+            <table>
+                <thead>
+                    <tr>
+                        <th>ID</th>
+                        <th>Control</th>
+                        <th>Reason</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for finding in na_findings %}
+                    <tr>
+                        <td><span class="finding-link">{{ finding.finding_id }}</span></td>
+                        <td>{{ finding.title }}</td>
+                        <td style="color:var(--muted)">{{ finding.description }}</td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+    </div>
+</div>
+{% endif %}
+
+<!-- ============ SECURITY DOMAIN SUMMARY ============ -->
+<div class="section">
+    <div class="section-title">Security Domain Summary</div>
+
+    <div class="table-wrap">
+        <table>
+            <thead>
+                <tr>
+                    <th>Category</th>
+                    <th>Total</th>
+                    <th>Passed</th>
+                    <th>Failed</th>
+                    <th>Not Assessed</th>
+                    <th>N/A</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for name, category in report.categories.items() %}
+                <tr>
+                    <td style="font-weight:600">{{ name }}</td>
+                    <td>{{ category.total }}</td>
+                    <td class="pass">{{ category.passed }}</td>
+                    <td class="fail">{{ category.failed }}</td>
+                    <td>{{ category.not_assessed }}</td>
+                    <td>{{ category.not_applicable }}</td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+</div>
+
+<!-- ============ COMPLIANCE MAPPING ============ -->
+{% if report.compliance_summary %}
+<div class="section">
+    <div class="section-title">Compliance Mapping Summary</div>
+
+    <p style="color:var(--muted);font-size:0.85rem;margin-bottom:16px">
+        These references describe supporting relationships between ADSentinel controls
+        and security frameworks. Mapping coverage does not establish compliance.
+        Draft mappings require independent review.
+        Catalog version: {{ report.compliance_summary.catalog_version }}
+    </p>
+
+    <div class="card-grid" style="margin-bottom:16px">
+        <div class="card">
+            <div class="value" style="color:var(--accent)">
+                {% if report.compliance_summary.mapping_coverage is not none %}
+                    {{ fmt_pct(report.compliance_summary.mapping_coverage) }}
+                {% else %}N/A{% endif %}
+            </div>
+            <div class="label">Mapping Coverage</div>
+        </div>
+        <div class="card">
+            <div class="value">{{ report.compliance_summary.mapped_controls }}</div>
+            <div class="label">Mapped Controls</div>
+        </div>
+        <div class="card">
+            <div class="value">{{ report.compliance_summary.unmapped_controls }}</div>
+            <div class="label">Unmapped</div>
+        </div>
+    </div>
+
+    <div class="table-wrap">
+        <table>
+            <thead>
+                <tr>
+                    <th>Framework</th>
+                    <th>Mapped Controls</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for framework, count in report.compliance_summary.frameworks.items() %}
+                <tr>
+                    <td style="font-weight:600">{{ framework }}</td>
+                    <td>{{ count }}</td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+</div>
+{% endif %}
+
+<!-- ============ DETAILED FINDINGS ============ -->
+<div class="section">
+    <div class="section-title">Detailed Security Findings</div>
+
+    <div class="filters">
+        <input id="finding-search"
+               type="search"
+               aria-label="Search findings"
+               placeholder="Search by ID, title, or keyword...">
+
+        <select id="severity-filter" aria-label="Severity">
+            <option value="">All Severities</option>
+            {% for severity in report.failed_severity_counts %}
+            <option value="{{ severity }}">{{ severity }}</option>
+            {% endfor %}
+        </select>
+
+        <select id="status-filter" aria-label="Status">
+            <option value="">All Statuses</option>
+            {% for status in report.summary.status_counts %}
+            <option value="{{ status }}">{{ status }}</option>
+            {% endfor %}
+        </select>
+
+        <select id="category-filter" aria-label="Category">
+            <option value="">All Categories</option>
+            {% for category in report.categories %}
+            <option value="{{ category }}">{{ category }}</option>
+            {% endfor %}
+        </select>
+
+        <button id="reset-filters" type="button">Reset</button>
+    </div>
+
+    <p id="finding-counter" class="muted" aria-live="polite">
+        Showing {{ report.summary.total_controls }} controls
+    </p>
+
+    {% for finding in report.findings %}
+    <details class="finding-card"
+        id="finding-{{ finding.finding_id }}"
+        data-severity="{{ finding.severity }}"
+        data-status="{{ finding.status }}"
+        data-category="{{ finding.category }}"
+        {% if finding.status == 'Fail' %}open{% endif %}>
+
+        <summary>
+            <svg class="chevron" viewBox="0 0 16 16" fill="currentColor">
+                <path d="M6.22 3.22a.75.75 0 011.06 0l4.25 4.25a.75.75 0 010 1.06l-4.25 4.25a.75.75 0 01-1.06-1.06L9.94 8 6.22 4.28a.75.75 0 010-1.06z"/>
+            </svg>
+            <span class="fid">{{ finding.finding_id }}</span>
+            <span class="ftitle">{{ finding.title }}</span>
+            <span class="badge badge-{{ finding.severity | lower }}">{{ finding.severity }}</span>
+            <span class="fstatus {{ finding.status | lower | replace(' ', '-') }}">{{ finding.status }}</span>
+        </summary>
+
+        <div class="finding-body">
+            {% if finding.description %}
+            <div class="desc">{{ finding.description }}</div>
+            {% endif %}
+
+            <div class="meta-grid">
+                <div class="meta-item">
+                    <div class="meta-label">Category</div>
+                    <div class="meta-value">{{ finding.category }}</div>
+                </div>
+                <div class="meta-item">
+                    <div class="meta-label">Observed</div>
+                    <div class="meta-value">{{ finding.observed_value | tojson }}</div>
+                </div>
+                <div class="meta-item">
+                    <div class="meta-label">Expected</div>
+                    <div class="meta-value">{{ finding.expected_value | tojson }}</div>
+                </div>
+            </div>
+
+            {% if finding.impact %}
+            <div class="impact-box">
+                <strong>What Should Be in Place</strong>
+                <p style="margin:6px 0 0;font-size:0.9rem">{{ finding.impact }}</p>
+            </div>
+            {% endif %}
+
+            {% if finding.remediation %}
+            <div class="remediation-box">
+                <strong>How to Remediate</strong>
+                <pre>{{ finding.remediation }}</pre>
+            </div>
+            {% endif %}
+
+            {% if finding.evidence_details %}
+            <div style="margin:16px 0;background:var(--bg);border:1px solid var(--border);border-radius:8px;overflow:hidden">
+                <div style="padding:10px 16px;border-bottom:1px solid var(--border);font-size:0.8rem;font-weight:600;color:var(--accent);text-transform:uppercase;letter-spacing:0.5px;display:flex;justify-content:space-between;align-items:center">
+                    <span>Affected Objects</span>
+                    <span style="color:var(--muted);font-weight:400;text-transform:none">{{ finding.evidence_details | length }} item{{ 's' if finding.evidence_details | length != 1 }}</span>
+                </div>
+                <div style="overflow-x:auto;max-height:400px;overflow-y:auto">
+                    <table style="width:100%;border-collapse:collapse;font-size:0.85rem">
+                        <thead>
+                            <tr>
+                                {% for key in finding.evidence_details[0].keys() %}
+                                <th style="padding:8px 12px;text-align:left;position:sticky;top:0;background:var(--surface2);border-bottom:1px solid var(--border);font-size:0.75rem;text-transform:uppercase;letter-spacing:0.5px;color:var(--muted)">{{ key | replace('_', ' ') | title }}</th>
+                                {% endfor %}
+                            </tr>
+                        </thead>
+                        <tbody>
+                            {% for row in finding.evidence_details %}
+                            <tr>
+                                {% for val in row.values() %}
+                                <td style="padding:6px 12px;border-bottom:1px solid var(--border);font-family:'JetBrains Mono','SF Mono',monospace;font-size:0.8rem;white-space:nowrap">{{ val }}</td>
+                                {% endfor %}
+                            </tr>
+                            {% endfor %}
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+            {% endif %}
+
+            {% if finding.verification %}
+            <div class="verification">
+                <strong style="color:var(--accent);font-size:0.8rem">Verification:</strong>
+                {{ finding.verification }}
+            </div>
+            {% endif %}
+
+            {% if finding.compliance %}
+            <div class="compliance-chips">
+                {% for reference in finding.compliance %}
+                <span class="compliance-chip">{{ reference.framework }} {{ reference.control_id }}</span>
+                {% endfor %}
+            </div>
+            {% endif %}
+        </div>
+    </details>
+    {% endfor %}
+</div>
+
+<!-- ============ FOOTER ============ -->
+<div class="report-footer">
+    <div>ADSentinel — Active Directory Security Posture Management</div>
+    <div>Generated {{ report.timestamp }}</div>
+</div>
+
+</main>
+<script>{{ filter_script | safe }}</script>
+</body>
+</html>

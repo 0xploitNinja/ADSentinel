@@ -1,0 +1,32 @@
+{
+  "version": "1.3.0",
+  "regression": [
+    {
+      "python": "3.12",
+      "passed": 4261,
+      "coverage_percent": 96.98
+    },
+    {
+      "python": "3.13",
+      "passed": 4261,
+      "coverage_percent": 96.98
+    }
+  ],
+  "lint": "passed",
+  "clean_install_acceptance": {
+    "python_3_12_dev": "passed",
+    "python_3_13_dev": "passed",
+    "python_3_13_runtime": "passed"
+  },
+  "source_distribution_wheel_contents_match": true,
+  "documentation_modified": false,
+  "live_transport": "single explicitly declared LDAPS TLS handshake with certificate and hostname verification",
+  "live_transport_loopback_tls_acceptance": "passed; no application payload sent",
+  "approved_https_posture_api_tests": "passed against synthetic responses",
+  "native_directory_enumeration": false,
+  "posture_data_scope": "supplied configuration evidence only; no native directory discovery",
+  "assessment_mode": "single-command automated evaluation of configured, approved normalized evidence and attestations",
+  "production_validation": false,
+  "posture_command_requires_ldaps": false,
+  "automated_posture_acceptance": "passed on synthetic inputs"
+}

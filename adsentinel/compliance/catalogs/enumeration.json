@@ -1,0 +1,514 @@
+{
+    "schema_version": "1.0",
+    "catalog_version": "1.0.0-enum",
+    "mappings": {
+        "ADS-ENUM-STALE-001": [
+            {
+                "framework": "NIST SP 800-53 Rev. 5",
+                "control_id": "AC-2(3)",
+                "description": "Disable accounts after period of inactivity",
+                "relationship": "supporting",
+                "source": "https://csrc.nist.gov/pubs/sp/800/53/r5/upd1/final"
+            },
+            {
+                "framework": "ISO/IEC 27001:2022",
+                "control_id": "A.5.18",
+                "description": "Access provisioning, review and revocation",
+                "relationship": "supporting",
+                "source": "https://www.iso.org/standard/27001"
+            },
+            {
+                "framework": "PCI DSS v4.0.1",
+                "control_id": "8.2.6",
+                "description": "Inactive account management",
+                "relationship": "supporting",
+                "source": "https://www.pcisecuritystandards.org/document_library/"
+            },
+            {
+                "framework": "CIS Controls v8.1",
+                "control_id": "5.3",
+                "description": "Disable dormant accounts",
+                "relationship": "supporting",
+                "source": "https://www.cisecurity.org/controls/v8"
+            },
+            {
+                "framework": "SOC 2 Type II",
+                "control_id": "CC6.3",
+                "description": "Access removal \u2014 disable inactive accounts after 90 days",
+                "relationship": "supporting",
+                "source": "https://us.aicpa.org/interestareas/frc/assuranceadvisoryservices/sorhome"
+            }
+        ],
+        "ADS-ENUM-STALE-002": [
+            {
+                "framework": "NIST SP 800-53 Rev. 5",
+                "control_id": "AC-2(3)",
+                "description": "Disable accounts after period of inactivity",
+                "relationship": "supporting",
+                "source": "https://csrc.nist.gov/pubs/sp/800/53/r5/upd1/final"
+            },
+            {
+                "framework": "ISO/IEC 27001:2022",
+                "control_id": "A.5.18",
+                "description": "Access provisioning, review and revocation",
+                "relationship": "supporting",
+                "source": "https://www.iso.org/standard/27001"
+            },
+            {
+                "framework": "PCI DSS v4.0.1",
+                "control_id": "8.2.6",
+                "description": "Inactive account management",
+                "relationship": "supporting",
+                "source": "https://www.pcisecuritystandards.org/document_library/"
+            },
+            {
+                "framework": "CIS Controls v8.1",
+                "control_id": "5.3",
+                "description": "Disable dormant accounts",
+                "relationship": "supporting",
+                "source": "https://www.cisecurity.org/controls/v8"
+            },
+            {
+                "framework": "SOC 2 Type II",
+                "control_id": "CC6.3",
+                "description": "Access removal \u2014 disable dormant accounts after 180 days",
+                "relationship": "supporting",
+                "source": "https://us.aicpa.org/interestareas/frc/assuranceadvisoryservices/sorhome"
+            }
+        ],
+        "ADS-ENUM-STALE-003": [
+            {
+                "framework": "NIST SP 800-53 Rev. 5",
+                "control_id": "AC-2",
+                "description": "Account management",
+                "relationship": "supporting",
+                "source": "https://csrc.nist.gov/pubs/sp/800/53/r5/upd1/final"
+            },
+            {
+                "framework": "CIS Controls v8.1",
+                "control_id": "5.3",
+                "description": "Disable dormant accounts",
+                "relationship": "supporting",
+                "source": "https://www.cisecurity.org/controls/v8"
+            },
+            {
+                "framework": "SOC 2 Type II",
+                "control_id": "CC6.2",
+                "description": "Access provisioning \u2014 investigate never-used accounts",
+                "relationship": "supporting",
+                "source": "https://us.aicpa.org/interestareas/frc/assuranceadvisoryservices/sorhome"
+            }
+        ],
+        "ADS-ENUM-KERB-001": [
+            {
+                "framework": "NIST SP 800-53 Rev. 5",
+                "control_id": "IA-5(2)",
+                "description": "PKI-based authentication",
+                "relationship": "supporting",
+                "source": "https://csrc.nist.gov/pubs/sp/800/53/r5/upd1/final"
+            },
+            {
+                "framework": "ISO/IEC 27001:2022",
+                "control_id": "A.8.5",
+                "description": "Secure authentication",
+                "relationship": "supporting",
+                "source": "https://www.iso.org/standard/27001"
+            },
+            {
+                "framework": "PCI DSS v4.0.1",
+                "control_id": "8.3.2",
+                "description": "Strong cryptography for authentication",
+                "relationship": "supporting",
+                "source": "https://www.pcisecuritystandards.org/document_library/"
+            },
+            {
+                "framework": "CIS Controls v8.1",
+                "control_id": "3.10",
+                "description": "Encrypt sensitive data in transit",
+                "relationship": "supporting",
+                "source": "https://www.cisecurity.org/controls/v8"
+            },
+            {
+                "framework": "SOC 2 Type II",
+                "control_id": "CC6.1",
+                "description": "Logical access security \u2014 mitigate Kerberoasting risk",
+                "relationship": "supporting",
+                "source": "https://us.aicpa.org/interestareas/frc/assuranceadvisoryservices/sorhome"
+            }
+        ],
+        "ADS-ENUM-KERB-002": [
+            {
+                "framework": "NIST SP 800-53 Rev. 5",
+                "control_id": "IA-2(8)",
+                "description": "Network access to privileged accounts",
+                "relationship": "supporting",
+                "source": "https://csrc.nist.gov/pubs/sp/800/53/r5/upd1/final"
+            },
+            {
+                "framework": "ISO/IEC 27001:2022",
+                "control_id": "A.8.5",
+                "description": "Secure authentication",
+                "relationship": "supporting",
+                "source": "https://www.iso.org/standard/27001"
+            },
+            {
+                "framework": "CIS Controls v8.1",
+                "control_id": "6.5",
+                "description": "Require MFA for administrative access",
+                "relationship": "supporting",
+                "source": "https://www.cisecurity.org/controls/v8"
+            },
+            {
+                "framework": "SOC 2 Type II",
+                "control_id": "CC6.1",
+                "description": "Logical access security \u2014 enforce Kerberos pre-authentication",
+                "relationship": "supporting",
+                "source": "https://us.aicpa.org/interestareas/frc/assuranceadvisoryservices/sorhome"
+            }
+        ],
+        "ADS-ENUM-DELEG-001": [
+            {
+                "framework": "NIST SP 800-53 Rev. 5",
+                "control_id": "AC-6(2)",
+                "description": "Non-privileged access for non-security functions",
+                "relationship": "supporting",
+                "source": "https://csrc.nist.gov/pubs/sp/800/53/r5/upd1/final"
+            },
+            {
+                "framework": "ISO/IEC 27001:2022",
+                "control_id": "A.8.2",
+                "description": "Privileged access rights",
+                "relationship": "supporting",
+                "source": "https://www.iso.org/standard/27001"
+            },
+            {
+                "framework": "PCI DSS v4.0.1",
+                "control_id": "7.2.1",
+                "description": "Access control model",
+                "relationship": "supporting",
+                "source": "https://www.pcisecuritystandards.org/document_library/"
+            },
+            {
+                "framework": "CIS Controls v8.1",
+                "control_id": "6.8",
+                "description": "Define and maintain role-based access control",
+                "relationship": "supporting",
+                "source": "https://www.cisecurity.org/controls/v8"
+            },
+            {
+                "framework": "SOC 2 Type II",
+                "control_id": "CC6.1",
+                "description": "Logical access security \u2014 restrict unconstrained delegation",
+                "relationship": "supporting",
+                "source": "https://us.aicpa.org/interestareas/frc/assuranceadvisoryservices/sorhome"
+            }
+        ],
+        "ADS-ENUM-DELEG-002": [
+            {
+                "framework": "NIST SP 800-53 Rev. 5",
+                "control_id": "AC-6(2)",
+                "description": "Non-privileged access for non-security functions",
+                "relationship": "supporting",
+                "source": "https://csrc.nist.gov/pubs/sp/800/53/r5/upd1/final"
+            },
+            {
+                "framework": "CIS Controls v8.1",
+                "control_id": "6.8",
+                "description": "Define and maintain role-based access control",
+                "relationship": "supporting",
+                "source": "https://www.cisecurity.org/controls/v8"
+            },
+            {
+                "framework": "SOC 2 Type II",
+                "control_id": "CC6.1",
+                "description": "Logical access security \u2014 restrict constrained delegation to DCs",
+                "relationship": "supporting",
+                "source": "https://us.aicpa.org/interestareas/frc/assuranceadvisoryservices/sorhome"
+            }
+        ],
+        "ADS-ENUM-PRIV-001": [
+            {
+                "framework": "NIST SP 800-53 Rev. 5",
+                "control_id": "AC-6(5)",
+                "description": "Privileged accounts",
+                "relationship": "supporting",
+                "source": "https://csrc.nist.gov/pubs/sp/800/53/r5/upd1/final"
+            },
+            {
+                "framework": "ISO/IEC 27001:2022",
+                "control_id": "A.8.2",
+                "description": "Privileged access rights",
+                "relationship": "supporting",
+                "source": "https://www.iso.org/standard/27001"
+            },
+            {
+                "framework": "PCI DSS v4.0.1",
+                "control_id": "7.2.2",
+                "description": "Assign access based on job function",
+                "relationship": "supporting",
+                "source": "https://www.pcisecuritystandards.org/document_library/"
+            },
+            {
+                "framework": "CIS Controls v8.1",
+                "control_id": "5.4",
+                "description": "Restrict administrator privileges to dedicated administrator accounts",
+                "relationship": "supporting",
+                "source": "https://www.cisecurity.org/controls/v8"
+            },
+            {
+                "framework": "SOC 2 Type II",
+                "control_id": "CC6.1",
+                "description": "Logical access security \u2014 limit Domain Admin membership",
+                "relationship": "supporting",
+                "source": "https://us.aicpa.org/interestareas/frc/assuranceadvisoryservices/sorhome"
+            }
+        ],
+        "ADS-ENUM-PWD-001": [
+            {
+                "framework": "NIST SP 800-53 Rev. 5",
+                "control_id": "IA-5(1)",
+                "description": "Password-based authentication",
+                "relationship": "supporting",
+                "source": "https://csrc.nist.gov/pubs/sp/800/53/r5/upd1/final"
+            },
+            {
+                "framework": "ISO/IEC 27001:2022",
+                "control_id": "A.5.17",
+                "description": "Authentication information",
+                "relationship": "supporting",
+                "source": "https://www.iso.org/standard/27001"
+            },
+            {
+                "framework": "PCI DSS v4.0.1",
+                "control_id": "8.3.6",
+                "description": "Password complexity and strength",
+                "relationship": "supporting",
+                "source": "https://www.pcisecuritystandards.org/document_library/"
+            },
+            {
+                "framework": "CIS Controls v8.1",
+                "control_id": "5.2",
+                "description": "Use unique passwords",
+                "relationship": "supporting",
+                "source": "https://www.cisecurity.org/controls/v8"
+            },
+            {
+                "framework": "SOC 2 Type II",
+                "control_id": "CC6.1",
+                "description": "Logical access security \u2014 enforce password expiration",
+                "relationship": "supporting",
+                "source": "https://us.aicpa.org/interestareas/frc/assuranceadvisoryservices/sorhome"
+            }
+        ],
+        "ADS-ENUM-PWD-002": [
+            {
+                "framework": "NIST SP 800-53 Rev. 5",
+                "control_id": "IA-5(1)",
+                "description": "Password-based authentication",
+                "relationship": "supporting",
+                "source": "https://csrc.nist.gov/pubs/sp/800/53/r5/upd1/final"
+            },
+            {
+                "framework": "PCI DSS v4.0.1",
+                "control_id": "8.3.1",
+                "description": "User authentication required",
+                "relationship": "supporting",
+                "source": "https://www.pcisecuritystandards.org/document_library/"
+            },
+            {
+                "framework": "CIS Controls v8.1",
+                "control_id": "5.2",
+                "description": "Use unique passwords",
+                "relationship": "supporting",
+                "source": "https://www.cisecurity.org/controls/v8"
+            },
+            {
+                "framework": "SOC 2 Type II",
+                "control_id": "CC6.1",
+                "description": "Logical access security \u2014 require password on all accounts",
+                "relationship": "supporting",
+                "source": "https://us.aicpa.org/interestareas/frc/assuranceadvisoryservices/sorhome"
+            }
+        ],
+        "ADS-ENUM-PWD-003": [
+            {
+                "framework": "NIST SP 800-53 Rev. 5",
+                "control_id": "IA-5(7)",
+                "description": "No unencrypted static authenticators",
+                "relationship": "supporting",
+                "source": "https://csrc.nist.gov/pubs/sp/800/53/r5/upd1/final"
+            },
+            {
+                "framework": "PCI DSS v4.0.1",
+                "control_id": "8.3.2",
+                "description": "Strong cryptography for authentication",
+                "relationship": "supporting",
+                "source": "https://www.pcisecuritystandards.org/document_library/"
+            },
+            {
+                "framework": "CIS Controls v8.1",
+                "control_id": "3.11",
+                "description": "Encrypt sensitive data at rest",
+                "relationship": "supporting",
+                "source": "https://www.cisecurity.org/controls/v8"
+            },
+            {
+                "framework": "SOC 2 Type II",
+                "control_id": "CC6.1",
+                "description": "Logical access security \u2014 no credentials in LDAP attributes",
+                "relationship": "supporting",
+                "source": "https://us.aicpa.org/interestareas/frc/assuranceadvisoryservices/sorhome"
+            }
+        ],
+        "ADS-ENUM-TRUST-001": [
+            {
+                "framework": "NIST SP 800-53 Rev. 5",
+                "control_id": "AC-4",
+                "description": "Information flow enforcement",
+                "relationship": "supporting",
+                "source": "https://csrc.nist.gov/pubs/sp/800/53/r5/upd1/final"
+            },
+            {
+                "framework": "ISO/IEC 27001:2022",
+                "control_id": "A.5.14",
+                "description": "Information transfer",
+                "relationship": "supporting",
+                "source": "https://www.iso.org/standard/27001"
+            },
+            {
+                "framework": "CIS Controls v8.1",
+                "control_id": "3.12",
+                "description": "Segment data processing and storage based on sensitivity",
+                "relationship": "supporting",
+                "source": "https://www.cisecurity.org/controls/v8"
+            },
+            {
+                "framework": "SOC 2 Type II",
+                "control_id": "CC6.6",
+                "description": "System boundaries \u2014 SID filtering on trusts",
+                "relationship": "supporting",
+                "source": "https://us.aicpa.org/interestareas/frc/assuranceadvisoryservices/sorhome"
+            }
+        ],
+        "ADS-ENUM-TRUST-002": [
+            {
+                "framework": "NIST SP 800-53 Rev. 5",
+                "control_id": "AC-4",
+                "description": "Information flow enforcement",
+                "relationship": "supporting",
+                "source": "https://csrc.nist.gov/pubs/sp/800/53/r5/upd1/final"
+            },
+            {
+                "framework": "CIS Controls v8.1",
+                "control_id": "3.12",
+                "description": "Segment data processing and storage based on sensitivity",
+                "relationship": "supporting",
+                "source": "https://www.cisecurity.org/controls/v8"
+            },
+            {
+                "framework": "SOC 2 Type II",
+                "control_id": "CC6.6",
+                "description": "System boundaries \u2014 TGT delegation on trusts",
+                "relationship": "supporting",
+                "source": "https://us.aicpa.org/interestareas/frc/assuranceadvisoryservices/sorhome"
+            }
+        ],
+        "ADS-ENUM-COMP-001": [
+            {
+                "framework": "NIST SP 800-53 Rev. 5",
+                "control_id": "CM-8",
+                "description": "System component inventory",
+                "relationship": "supporting",
+                "source": "https://csrc.nist.gov/pubs/sp/800/53/r5/upd1/final"
+            },
+            {
+                "framework": "ISO/IEC 27001:2022",
+                "control_id": "A.5.9",
+                "description": "Inventory of information and other associated assets",
+                "relationship": "supporting",
+                "source": "https://www.iso.org/standard/27001"
+            },
+            {
+                "framework": "CIS Controls v8.1",
+                "control_id": "1.2",
+                "description": "Address unauthorized assets",
+                "relationship": "supporting",
+                "source": "https://www.cisecurity.org/controls/v8"
+            },
+            {
+                "framework": "SOC 2 Type II",
+                "control_id": "CC7.2",
+                "description": "Monitoring system components \u2014 stale computer accounts",
+                "relationship": "supporting",
+                "source": "https://us.aicpa.org/interestareas/frc/assuranceadvisoryservices/sorhome"
+            }
+        ],
+        "ADS-ENUM-COMP-002": [
+            {
+                "framework": "NIST SP 800-53 Rev. 5",
+                "control_id": "IA-5(1)",
+                "description": "Password-based authentication",
+                "relationship": "supporting",
+                "source": "https://csrc.nist.gov/pubs/sp/800/53/r5/upd1/final"
+            },
+            {
+                "framework": "PCI DSS v4.0.1",
+                "control_id": "8.3.6",
+                "description": "Password complexity and strength",
+                "relationship": "supporting",
+                "source": "https://www.pcisecuritystandards.org/document_library/"
+            },
+            {
+                "framework": "CIS Controls v8.1",
+                "control_id": "4.7",
+                "description": "Manage default accounts on enterprise assets",
+                "relationship": "supporting",
+                "source": "https://www.cisecurity.org/controls/v8"
+            },
+            {
+                "framework": "SOC 2 Type II",
+                "control_id": "CC6.1",
+                "description": "Logical access security \u2014 LAPS deployment",
+                "relationship": "supporting",
+                "source": "https://us.aicpa.org/interestareas/frc/assuranceadvisoryservices/sorhome"
+            }
+        ],
+        "ADS-ENUM-COMP-003": [
+            {
+                "framework": "NIST SP 800-53 Rev. 5",
+                "control_id": "SA-22",
+                "description": "Unsupported system components",
+                "relationship": "supporting",
+                "source": "https://csrc.nist.gov/pubs/sp/800/53/r5/upd1/final"
+            },
+            {
+                "framework": "ISO/IEC 27001:2022",
+                "control_id": "A.8.8",
+                "description": "Management of technical vulnerabilities",
+                "relationship": "supporting",
+                "source": "https://www.iso.org/standard/27001"
+            },
+            {
+                "framework": "PCI DSS v4.0.1",
+                "control_id": "6.3.3",
+                "description": "Security patches applied",
+                "relationship": "supporting",
+                "source": "https://www.pcisecuritystandards.org/document_library/"
+            },
+            {
+                "framework": "CIS Controls v8.1",
+                "control_id": "2.2",
+                "description": "Ensure authorized software is currently supported",
+                "relationship": "supporting",
+                "source": "https://www.cisecurity.org/controls/v8"
+            },
+            {
+                "framework": "SOC 2 Type II",
+                "control_id": "CC7.2",
+                "description": "Monitoring system components \u2014 unsupported operating systems",
+                "relationship": "supporting",
+                "source": "https://us.aicpa.org/interestareas/frc/assuranceadvisoryservices/sorhome"
+            }
+        ]
+    }
+}

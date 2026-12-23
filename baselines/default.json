@@ -1,0 +1,189 @@
+{
+    "password_policy": {
+        "minimum_password_length": 14,
+        "password_history_count": 24,
+        "complexity_enabled": true,
+        "reversible_encryption_enabled": false
+    },
+    "account_lockout_policy": {
+        "maximum_lockout_threshold": 10,
+        "minimum_lockout_duration": 15,
+        "minimum_reset_counter": 15
+    },
+    "password_age_policy": {
+        "minimum_password_age_days": 1,
+        "maximum_password_age_days": null
+    },
+    "account_governance": {
+        "ownership_documented": true,
+        "access_reviews_performed": true,
+        "inactive_accounts_reviewed": true,
+        "deprovisioning_verified": true,
+        "expiration_policy_documented": true,
+        "password_exceptions_reviewed": true,
+        "shared_accounts_governed": true,
+        "provisioning_approved": true
+    },
+    "privileged_access": {
+        "privileged_access_authorized": true,
+        "privileged_access_reviewed": true,
+        "administrative_accounts_separated": true,
+        "least_privilege_reviewed": true,
+        "emergency_access_governed": true,
+        "privileged_sessions_monitored": true,
+        "privileged_access_revoked": true
+    },
+    "service_accounts": {
+        "service_account_ownership_documented": true,
+        "managed_service_accounts_adopted": true,
+        "credential_rotation_verified": true,
+        "service_account_least_privilege_reviewed": true,
+        "service_account_lifecycle_reviewed": true
+    },
+    "authentication": {
+        "ldap_signing_enforced": true,
+        "ldap_channel_binding_enforced": true,
+        "ntlm_restriction_policy_enabled": true,
+        "kerberos_modern_encryption_required": true,
+        "smb_signing_required": true,
+        "smbv1_enabled": false
+    },
+    "domain_controller": {
+        "security_patch_compliant": true,
+        "endpoint_protection_enforced": true,
+        "host_firewall_enforced": true,
+        "administrative_access_restricted": true,
+        "backup_recovery_verified": true
+    },
+    "group_policy": {
+        "gpo_changes_authorized": true,
+        "gpo_permissions_reviewed": true,
+        "gpo_security_baseline_verified": true,
+        "gpo_backups_verified": true,
+        "gpo_lifecycle_reviewed": true,
+        "gpo_ownership_documented": true,
+        "gpo_delegation_governed": true,
+        "gpo_content_integrity_verified": true,
+        "gpo_link_authorization_reviewed": true,
+        "gpo_change_monitoring_verified": true,
+        "gpo_security_filtering_reviewed": true,
+        "gpo_exceptions_governed": true,
+        "gpo_deployment_validated": true,
+        "gpo_configuration_consistency_verified": true,
+        "gpo_recovery_tested": true
+    },
+    "audit_logging": {
+        "advanced_audit_policy_enforced": true,
+        "centralized_log_collection_enabled": true,
+        "minimum_security_log_retention_days": 90,
+        "security_monitoring_reviewed": true
+    },
+    "certificate_services": {
+        "ca_inventory_documented": true,
+        "certificate_templates_reviewed": true,
+        "enrollment_authorization_reviewed": true,
+        "certificate_issuance_policy_reviewed": true,
+        "ca_administrative_access_reviewed": true,
+        "certificate_authentication_policy_reviewed": true,
+        "certificate_mapping_policy_reviewed": true,
+        "enrollment_transport_security_verified": true,
+        "ca_private_key_protection_verified": true,
+        "cryptographic_baseline_verified": true,
+        "certificate_validity_policy_reviewed": true,
+        "certificate_revocation_verified": true,
+        "ca_audit_logging_verified": true,
+        "ca_backup_recovery_verified": true,
+        "certificate_lifecycle_reviewed": true
+    },
+    "access_control": {
+        "object_ownership_documented": true,
+        "permission_baseline_documented": true,
+        "permission_changes_authorized": true,
+        "permission_inheritance_reviewed": true,
+        "sensitive_object_access_reviewed": true,
+        "ou_permissions_reviewed": true,
+        "administrative_permissions_separated": true,
+        "excessive_permissions_remediated": true,
+        "permission_exceptions_governed": true,
+        "permission_changes_monitored": true,
+        "permission_revocation_verified": true,
+        "permission_baseline_revalidated": true
+    },
+    "dns_governance": {
+        "dns_asset_inventory_maintained": true,
+        "zone_lifecycle_governed": true,
+        "dns_change_approval_verified": true,
+        "dns_service_resilience_reviewed": true,
+        "dns_update_policy_reviewed": true,
+        "dns_forwarding_policy_reviewed": true,
+        "dns_logging_reviewed": true,
+        "dns_configuration_backups_verified": true,
+        "dns_retirement_verified": true
+    },
+    "federation_governance": {
+        "federation_inventory_maintained": true,
+        "federation_ownership_documented": true,
+        "federation_agreements_reviewed": true,
+        "federation_claims_governed": true,
+        "federation_signing_key_lifecycle_reviewed": true,
+        "federation_expiry_monitoring_verified": true,
+        "federation_access_termination_verified": true,
+        "federation_change_testing_verified": true,
+        "federation_outage_procedures_tested": true
+    },
+    "directory_recovery": {
+        "recovery_objectives_approved": true,
+        "recovery_plan_documented": true,
+        "recovery_backups_isolated": true,
+        "recovery_backup_integrity_verified": true,
+        "recovery_exercises_documented": true,
+        "recovery_dependencies_documented": true,
+        "recovery_contact_roster_reviewed": true,
+        "recovery_evidence_retained": true,
+        "recovery_findings_closed": true
+    },
+    "endpoint_governance": {
+        "endpoint_enrollment_authorized": true,
+        "endpoint_inventory_reconciled": true,
+        "endpoint_ownership_recorded": true,
+        "endpoint_baseline_compliance_reviewed": true,
+        "endpoint_patch_exceptions_approved": true,
+        "endpoint_protection_health_reviewed": true,
+        "endpoint_disk_protection_reviewed": true,
+        "endpoint_retirement_verified": true,
+        "endpoint_support_lifecycle_reviewed": true
+    },
+    "change_assurance": {
+        "directory_change_register_maintained": true,
+        "directory_change_risk_reviewed": true,
+        "directory_change_peer_reviewed": true,
+        "directory_change_test_evidence_retained": true,
+        "directory_change_rollback_approved": true,
+        "directory_change_post_validation_verified": true,
+        "directory_emergency_changes_reviewed": true,
+        "directory_change_drift_reviewed": true,
+        "directory_change_closure_verified": true
+    },
+    "incident_readiness": {
+        "identity_incident_plan_approved": true,
+        "identity_incident_roles_assigned": true,
+        "identity_incident_triage_reviewed": true,
+        "identity_incident_evidence_handling_reviewed": true,
+        "identity_incident_communications_tested": true,
+        "identity_incident_containment_approved": true,
+        "identity_incident_recovery_handoff_tested": true,
+        "identity_incident_exercises_completed": true,
+        "identity_incident_lessons_tracked": true
+    },
+    "evidence_governance": {
+        "evidence_collection_scope_approved": true,
+        "evidence_owner_approval_recorded": true,
+        "evidence_provenance_documented": true,
+        "evidence_currency_reviewed": true,
+        "evidence_access_restricted": true,
+        "evidence_sensitive_data_minimized": true,
+        "evidence_retention_approved": true,
+        "evidence_disposal_verified": true,
+        "evidence_exceptions_approved": true
+    }
+}

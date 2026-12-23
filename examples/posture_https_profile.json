@@ -1,0 +1,16 @@
+{
+    "schema_version": "1.0",
+    "profile": "approved-api-example",
+    "domain": "lab.example.com",
+    "authorization_reference": "LAB-TEST-001",
+    "source": {
+        "kind": "https_snapshot",
+        "url": "https://posture.lab.example.com/snapshot",
+        "use_bearer_token": false,
+        "max_age_minutes": 60,
+        "timeout": 5
+    },
+    "accept_source_applicability": false,
+    "output_directory": "../private/posture-runs",
+    "database": "../private/posture-history.sqlite3"
+}

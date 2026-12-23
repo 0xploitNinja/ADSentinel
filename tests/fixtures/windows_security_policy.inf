@@ -1,0 +1,17 @@
+[Unicode]
+Unicode=yes
+
+[System Access]
+MinimumPasswordAge = 1
+MaximumPasswordAge = 90
+MinimumPasswordLength = 14
+PasswordComplexity = 1
+PasswordHistorySize = 24
+LockoutBadCount = 10
+ResetLockoutCount = 15
+LockoutDuration = 15
+ClearTextPassword = 0
+
+[Version]
+signature="$CHICAGO$"
+Revision=1

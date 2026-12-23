@@ -1,0 +1,14 @@
+{
+    "schema_version": "1.0",
+    "profile": "synthetic-lab",
+    "domain": "lab.example.com",
+    "authorization_reference": "LAB-TEST-001",
+    "source": {
+        "kind": "local_manifest",
+        "manifest": "posture_complete_manifest.json",
+        "inbox": "..",
+        "max_age_minutes": 60
+    },
+    "output_directory": "../private/posture-runs",
+    "database": "../private/posture-history.sqlite3"
+}

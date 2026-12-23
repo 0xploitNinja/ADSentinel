@@ -1,0 +1,3029 @@
+{
+    "schema_version": "1.0",
+    "catalog_version": "1.0.0-draft",
+    "mappings": {
+        "ADS-ACC-001": [
+            {
+                "framework": "NIST SP 800-53 Rev. 5",
+                "control_id": "AC-2",
+                "description": "Account management",
+                "relationship": "supporting",
+                "source": "https://csrc.nist.gov/pubs/sp/800/53/r5/upd1/final"
+            },
+            {
+                "framework": "ISO/IEC 27001:2022",
+                "control_id": "A.5.16",
+                "description": "Identity lifecycle governance",
+                "relationship": "supporting",
+                "source": "https://www.iso.org/standard/27001"
+            },
+            {
+                "framework": "PCI DSS v4.0.1",
+                "control_id": "8.2.1",
+                "description": "Individual user identification",
+                "relationship": "supporting",
+                "source": "https://www.pcisecuritystandards.org/document_library/"
+            },
+            {
+                "framework": "SOC 2 Type II",
+                "control_id": "CC6.2",
+                "description": "Access provisioning \u2014 account provisioning",
+                "relationship": "supporting",
+                "source": "https://us.aicpa.org/interestareas/frc/assuranceadvisoryservices/sorhome"
+            }
+        ],
+        "ADS-ACC-002": [
+            {
+                "framework": "NIST SP 800-53 Rev. 5",
+                "control_id": "AC-2",
+                "description": "Account management",
+                "relationship": "supporting",
+                "source": "https://csrc.nist.gov/pubs/sp/800/53/r5/upd1/final"
+            },
+            {
+                "framework": "ISO/IEC 27001:2022",
+                "control_id": "A.5.18",
+                "description": "Access provisioning, review and revocation",
+                "relationship": "supporting",
+                "source": "https://www.iso.org/standard/27001"
+            },
+            {
+                "framework": "PCI DSS v4.0.1",
+                "control_id": "7.2.4",
+                "description": "Periodic user access reviews",
+                "relationship": "supporting",
+                "source": "https://www.pcisecuritystandards.org/document_library/"
+            },
+            {
+                "framework": "SOC 2 Type II",
+                "control_id": "CC6.3",
+                "description": "Access removal \u2014 account deprovisioning",
+                "relationship": "supporting",
+                "source": "https://us.aicpa.org/interestareas/frc/assuranceadvisoryservices/sorhome"
+            }
+        ],
+        "ADS-ACC-003": [
+            {
+                "framework": "NIST SP 800-53 Rev. 5",
+                "control_id": "AC-2",
+                "description": "Account management",
+                "relationship": "supporting",
+                "source": "https://csrc.nist.gov/pubs/sp/800/53/r5/upd1/final"
+            },
+            {
+                "framework": "ISO/IEC 27001:2022",
+                "control_id": "A.5.16",
+                "description": "Identity lifecycle governance",
+                "relationship": "supporting",
+                "source": "https://www.iso.org/standard/27001"
+            },
+            {
+                "framework": "ISO/IEC 27001:2022",
+                "control_id": "A.5.18",
+                "description": "Access provisioning, review and revocation",
+                "relationship": "supporting",
+                "source": "https://www.iso.org/standard/27001"
+            },
+            {
+                "framework": "PCI DSS v4.0.1",
+                "control_id": "8.2.6",
+                "description": "Inactive account management",
+                "relationship": "supporting",
+                "source": "https://www.pcisecuritystandards.org/document_library/"
+            },
+            {
+                "framework": "SOC 2 Type II",
+                "control_id": "CC6.2",
+                "description": "Access provisioning \u2014 periodic access review",
+                "relationship": "supporting",
+                "source": "https://us.aicpa.org/interestareas/frc/assuranceadvisoryservices/sorhome"
+            }
+        ],
+        "ADS-ACC-004": [
+            {
+                "framework": "NIST SP 800-53 Rev. 5",
+                "control_id": "AC-2",
+                "description": "Account management",
+                "relationship": "supporting",
+                "source": "https://csrc.nist.gov/pubs/sp/800/53/r5/upd1/final"
+            },
+            {
+                "framework": "ISO/IEC 27001:2022",
+                "control_id": "A.5.16",
+                "description": "Identity lifecycle governance",
+                "relationship": "supporting",
+                "source": "https://www.iso.org/standard/27001"
+            },
+            {
+                "framework": "ISO/IEC 27001:2022",
+                "control_id": "A.5.18",
+                "description": "Access provisioning, review and revocation",
+                "relationship": "supporting",
+                "source": "https://www.iso.org/standard/27001"
+            },
+            {
+                "framework": "PCI DSS v4.0.1",
+                "control_id": "8.2.5",
+                "description": "Revocation of terminated user access",
+                "relationship": "supporting",
+                "source": "https://www.pcisecuritystandards.org/document_library/"
+            },
+            {
+                "framework": "SOC 2 Type II",
+                "control_id": "CC6.2",
+                "description": "Access provisioning \u2014 administrative account control",
+                "relationship": "supporting",
+                "source": "https://us.aicpa.org/interestareas/frc/assuranceadvisoryservices/sorhome"
+            }
+        ],
+        "ADS-ACC-005": [
+            {
+                "framework": "NIST SP 800-53 Rev. 5",
+                "control_id": "AC-2",
+                "description": "Account management",
+                "relationship": "supporting",
+                "source": "https://csrc.nist.gov/pubs/sp/800/53/r5/upd1/final"
+            },
+            {
+                "framework": "ISO/IEC 27001:2022",
+                "control_id": "A.5.16",
+                "description": "Identity lifecycle governance",
+                "relationship": "supporting",
+                "source": "https://www.iso.org/standard/27001"
+            },
+            {
+                "framework": "SOC 2 Type II",
+                "control_id": "CC6.3",
+                "description": "Access removal \u2014 inactive account management",
+                "relationship": "supporting",
+                "source": "https://us.aicpa.org/interestareas/frc/assuranceadvisoryservices/sorhome"
+            }
+        ],
+        "ADS-ACC-006": [
+            {
+                "framework": "NIST SP 800-53 Rev. 5",
+                "control_id": "IA-5",
+                "description": "Authenticator management",
+                "relationship": "supporting",
+                "source": "https://csrc.nist.gov/pubs/sp/800/53/r5/upd1/final"
+            },
+            {
+                "framework": "ISO/IEC 27001:2022",
+                "control_id": "A.5.17",
+                "description": "Management of authentication credentials",
+                "relationship": "supporting",
+                "source": "https://www.iso.org/standard/27001"
+            },
+            {
+                "framework": "SOC 2 Type II",
+                "control_id": "CC6.2",
+                "description": "Access provisioning \u2014 shared account prohibition",
+                "relationship": "supporting",
+                "source": "https://us.aicpa.org/interestareas/frc/assuranceadvisoryservices/sorhome"
+            }
+        ],
+        "ADS-ACC-007": [
+            {
+                "framework": "NIST SP 800-53 Rev. 5",
+                "control_id": "AC-2",
+                "description": "Account management",
+                "relationship": "supporting",
+                "source": "https://csrc.nist.gov/pubs/sp/800/53/r5/upd1/final"
+            },
+            {
+                "framework": "ISO/IEC 27001:2022",
+                "control_id": "A.5.16",
+                "description": "Identity lifecycle governance",
+                "relationship": "supporting",
+                "source": "https://www.iso.org/standard/27001"
+            },
+            {
+                "framework": "PCI DSS v4.0.1",
+                "control_id": "8.2.2",
+                "description": "Shared account restrictions",
+                "relationship": "supporting",
+                "source": "https://www.pcisecuritystandards.org/document_library/"
+            },
+            {
+                "framework": "SOC 2 Type II",
+                "control_id": "CC6.2",
+                "description": "Access provisioning \u2014 emergency access procedures",
+                "relationship": "supporting",
+                "source": "https://us.aicpa.org/interestareas/frc/assuranceadvisoryservices/sorhome"
+            }
+        ],
+        "ADS-ACC-008": [
+            {
+                "framework": "NIST SP 800-53 Rev. 5",
+                "control_id": "AC-2",
+                "description": "Account management",
+                "relationship": "supporting",
+                "source": "https://csrc.nist.gov/pubs/sp/800/53/r5/upd1/final"
+            },
+            {
+                "framework": "ISO/IEC 27001:2022",
+                "control_id": "A.5.18",
+                "description": "Access provisioning, review and revocation",
+                "relationship": "supporting",
+                "source": "https://www.iso.org/standard/27001"
+            },
+            {
+                "framework": "PCI DSS v4.0.1",
+                "control_id": "8.2.4",
+                "description": "Account lifecycle authorization",
+                "relationship": "supporting",
+                "source": "https://www.pcisecuritystandards.org/document_library/"
+            },
+            {
+                "framework": "PCI DSS v4.0.1",
+                "control_id": "7.2.3",
+                "description": "Authorization of access privileges",
+                "relationship": "supporting",
+                "source": "https://www.pcisecuritystandards.org/document_library/"
+            },
+            {
+                "framework": "SOC 2 Type II",
+                "control_id": "CC6.2",
+                "description": "Access provisioning \u2014 access reviews documentation",
+                "relationship": "supporting",
+                "source": "https://us.aicpa.org/interestareas/frc/assuranceadvisoryservices/sorhome"
+            }
+        ],
+        "ADS-ACL-001": [
+            {
+                "framework": "NIST SP 800-53 Rev. 5",
+                "control_id": "AC-3",
+                "description": "Enforcement of authorized access",
+                "relationship": "supporting",
+                "source": "https://csrc.nist.gov/pubs/sp/800/53/r5/upd1/final"
+            },
+            {
+                "framework": "ISO/IEC 27001:2022",
+                "control_id": "A.5.2",
+                "description": "Security roles and responsibilities",
+                "relationship": "supporting",
+                "source": "https://www.iso.org/standard/27001"
+            },
+            {
+                "framework": "ISO/IEC 27001:2022",
+                "control_id": "A.5.15",
+                "description": "Access control governance",
+                "relationship": "supporting",
+                "source": "https://www.iso.org/standard/27001"
+            },
+            {
+                "framework": "SOC 2 Type II",
+                "control_id": "CC6.1",
+                "description": "Logical and physical access security \u2014 AdminSDHolder protection",
+                "relationship": "supporting",
+                "source": "https://us.aicpa.org/interestareas/frc/assuranceadvisoryservices/sorhome"
+            }
+        ],
+        "ADS-ACL-002": [
+            {
+                "framework": "NIST SP 800-53 Rev. 5",
+                "control_id": "CM-2",
+                "description": "Baseline configuration",
+                "relationship": "supporting",
+                "source": "https://csrc.nist.gov/pubs/sp/800/53/r5/upd1/final"
+            },
+            {
+                "framework": "NIST SP 800-53 Rev. 5",
+                "control_id": "AC-3",
+                "description": "Enforcement of authorized access",
+                "relationship": "supporting",
+                "source": "https://csrc.nist.gov/pubs/sp/800/53/r5/upd1/final"
+            },
+            {
+                "framework": "ISO/IEC 27001:2022",
+                "control_id": "A.8.9",
+                "description": "Security configuration governance",
+                "relationship": "supporting",
+                "source": "https://www.iso.org/standard/27001"
+            },
+            {
+                "framework": "ISO/IEC 27001:2022",
+                "control_id": "A.5.15",
+                "description": "Access control governance",
+                "relationship": "supporting",
+                "source": "https://www.iso.org/standard/27001"
+            },
+            {
+                "framework": "SOC 2 Type II",
+                "control_id": "CC6.1",
+                "description": "Logical and physical access security \u2014 schema admin restriction",
+                "relationship": "supporting",
+                "source": "https://us.aicpa.org/interestareas/frc/assuranceadvisoryservices/sorhome"
+            }
+        ],
+        "ADS-ACL-003": [
+            {
+                "framework": "NIST SP 800-53 Rev. 5",
+                "control_id": "CM-3",
+                "description": "Configuration change control",
+                "relationship": "supporting",
+                "source": "https://csrc.nist.gov/pubs/sp/800/53/r5/upd1/final"
+            },
+            {
+                "framework": "NIST SP 800-53 Rev. 5",
+                "control_id": "AC-3",
+                "description": "Enforcement of authorized access",
+                "relationship": "supporting",
+                "source": "https://csrc.nist.gov/pubs/sp/800/53/r5/upd1/final"
+            },
+            {
+                "framework": "ISO/IEC 27001:2022",
+                "control_id": "A.5.18",
+                "description": "Access provisioning, review and revocation",
+                "relationship": "supporting",
+                "source": "https://www.iso.org/standard/27001"
+            },
+            {
+                "framework": "PCI DSS v4.0.1",
+                "control_id": "7.2.3",
+                "description": "Authorization of access privileges",
+                "relationship": "supporting",
+                "source": "https://www.pcisecuritystandards.org/document_library/"
+            }
+        ],
+        "ADS-ACL-004": [
+            {
+                "framework": "NIST SP 800-53 Rev. 5",
+                "control_id": "AC-3",
+                "description": "Enforcement of authorized access",
+                "relationship": "supporting",
+                "source": "https://csrc.nist.gov/pubs/sp/800/53/r5/upd1/final"
+            },
+            {
+                "framework": "ISO/IEC 27001:2022",
+                "control_id": "A.5.15",
+                "description": "Access control governance",
+                "relationship": "supporting",
+                "source": "https://www.iso.org/standard/27001"
+            }
+        ],
+        "ADS-ACL-005": [
+            {
+                "framework": "NIST SP 800-53 Rev. 5",
+                "control_id": "AC-6",
+                "description": "Least privilege for administrative access",
+                "relationship": "supporting",
+                "source": "https://csrc.nist.gov/pubs/sp/800/53/r5/upd1/final"
+            },
+            {
+                "framework": "ISO/IEC 27001:2022",
+                "control_id": "A.5.18",
+                "description": "Access provisioning, review and revocation",
+                "relationship": "supporting",
+                "source": "https://www.iso.org/standard/27001"
+            },
+            {
+                "framework": "PCI DSS v4.0.1",
+                "control_id": "7.2.4",
+                "description": "Periodic user access reviews",
+                "relationship": "supporting",
+                "source": "https://www.pcisecuritystandards.org/document_library/"
+            }
+        ],
+        "ADS-ACL-006": [
+            {
+                "framework": "NIST SP 800-53 Rev. 5",
+                "control_id": "AC-6",
+                "description": "Least privilege for administrative access",
+                "relationship": "supporting",
+                "source": "https://csrc.nist.gov/pubs/sp/800/53/r5/upd1/final"
+            },
+            {
+                "framework": "ISO/IEC 27001:2022",
+                "control_id": "A.5.18",
+                "description": "Access provisioning, review and revocation",
+                "relationship": "supporting",
+                "source": "https://www.iso.org/standard/27001"
+            }
+        ],
+        "ADS-ACL-007": [
+            {
+                "framework": "NIST SP 800-53 Rev. 5",
+                "control_id": "AC-6",
+                "description": "Least privilege for administrative access",
+                "relationship": "supporting",
+                "source": "https://csrc.nist.gov/pubs/sp/800/53/r5/upd1/final"
+            },
+            {
+                "framework": "ISO/IEC 27001:2022",
+                "control_id": "A.8.2",
+                "description": "Privileged access rights",
+                "relationship": "supporting",
+                "source": "https://www.iso.org/standard/27001"
+            },
+            {
+                "framework": "PCI DSS v4.0.1",
+                "control_id": "7.2.2",
+                "description": "Access assignment based on job function and least privilege",
+                "relationship": "supporting",
+                "source": "https://www.pcisecuritystandards.org/document_library/"
+            }
+        ],
+        "ADS-ACL-008": [
+            {
+                "framework": "NIST SP 800-53 Rev. 5",
+                "control_id": "AC-6",
+                "description": "Least privilege for administrative access",
+                "relationship": "supporting",
+                "source": "https://csrc.nist.gov/pubs/sp/800/53/r5/upd1/final"
+            },
+            {
+                "framework": "ISO/IEC 27001:2022",
+                "control_id": "A.5.18",
+                "description": "Access provisioning, review and revocation",
+                "relationship": "supporting",
+                "source": "https://www.iso.org/standard/27001"
+            },
+            {
+                "framework": "PCI DSS v4.0.1",
+                "control_id": "7.2.2",
+                "description": "Access assignment based on job function and least privilege",
+                "relationship": "supporting",
+                "source": "https://www.pcisecuritystandards.org/document_library/"
+            }
+        ],
+        "ADS-ACL-009": [
+            {
+                "framework": "NIST SP 800-53 Rev. 5",
+                "control_id": "AC-3",
+                "description": "Enforcement of authorized access",
+                "relationship": "supporting",
+                "source": "https://csrc.nist.gov/pubs/sp/800/53/r5/upd1/final"
+            },
+            {
+                "framework": "NIST SP 800-53 Rev. 5",
+                "control_id": "CM-6",
+                "description": "Configuration settings",
+                "relationship": "supporting",
+                "source": "https://csrc.nist.gov/pubs/sp/800/53/r5/upd1/final"
+            },
+            {
+                "framework": "ISO/IEC 27001:2022",
+                "control_id": "A.5.15",
+                "description": "Access control governance",
+                "relationship": "supporting",
+                "source": "https://www.iso.org/standard/27001"
+            }
+        ],
+        "ADS-ACL-010": [
+            {
+                "framework": "NIST SP 800-53 Rev. 5",
+                "control_id": "AU-6",
+                "description": "Audit record review and analysis",
+                "relationship": "supporting",
+                "source": "https://csrc.nist.gov/pubs/sp/800/53/r5/upd1/final"
+            },
+            {
+                "framework": "ISO/IEC 27001:2022",
+                "control_id": "A.8.16",
+                "description": "Monitoring activities",
+                "relationship": "supporting",
+                "source": "https://www.iso.org/standard/27001"
+            }
+        ],
+        "ADS-ACL-011": [
+            {
+                "framework": "NIST SP 800-53 Rev. 5",
+                "control_id": "AC-2",
+                "description": "Account management",
+                "relationship": "supporting",
+                "source": "https://csrc.nist.gov/pubs/sp/800/53/r5/upd1/final"
+            },
+            {
+                "framework": "ISO/IEC 27001:2022",
+                "control_id": "A.5.18",
+                "description": "Access provisioning, review and revocation",
+                "relationship": "supporting",
+                "source": "https://www.iso.org/standard/27001"
+            }
+        ],
+        "ADS-ACL-012": [
+            {
+                "framework": "NIST SP 800-53 Rev. 5",
+                "control_id": "CM-2",
+                "description": "Baseline configuration",
+                "relationship": "supporting",
+                "source": "https://csrc.nist.gov/pubs/sp/800/53/r5/upd1/final"
+            },
+            {
+                "framework": "ISO/IEC 27001:2022",
+                "control_id": "A.8.9",
+                "description": "Security configuration governance",
+                "relationship": "supporting",
+                "source": "https://www.iso.org/standard/27001"
+            }
+        ],
+        "ADS-AGE-001": [
+            {
+                "framework": "NIST SP 800-53 Rev. 5",
+                "control_id": "IA-5",
+                "description": "Authenticator management",
+                "relationship": "supporting",
+                "source": "https://csrc.nist.gov/pubs/sp/800/53/r5/upd1/final"
+            },
+            {
+                "framework": "ISO/IEC 27001:2022",
+                "control_id": "A.5.17",
+                "description": "Management of authentication credentials",
+                "relationship": "supporting",
+                "source": "https://www.iso.org/standard/27001"
+            },
+            {
+                "framework": "SOC 2 Type II",
+                "control_id": "CC6.1",
+                "description": "Logical and physical access security \u2014 minimum password age",
+                "relationship": "supporting",
+                "source": "https://us.aicpa.org/interestareas/frc/assuranceadvisoryservices/sorhome"
+            }
+        ],
+        "ADS-AGE-002": [
+            {
+                "framework": "NIST SP 800-53 Rev. 5",
+                "control_id": "IA-5",
+                "description": "Authenticator management",
+                "relationship": "supporting",
+                "source": "https://csrc.nist.gov/pubs/sp/800/53/r5/upd1/final"
+            },
+            {
+                "framework": "ISO/IEC 27001:2022",
+                "control_id": "A.5.17",
+                "description": "Management of authentication credentials",
+                "relationship": "supporting",
+                "source": "https://www.iso.org/standard/27001"
+            },
+            {
+                "framework": "PCI DSS v4.0.1",
+                "control_id": "8.3.9",
+                "description": "Conditional password rotation and access analysis",
+                "relationship": "supporting",
+                "source": "https://www.pcisecuritystandards.org/document_library/"
+            },
+            {
+                "framework": "SOC 2 Type II",
+                "control_id": "CC6.1",
+                "description": "Logical and physical access security \u2014 maximum password age",
+                "relationship": "supporting",
+                "source": "https://us.aicpa.org/interestareas/frc/assuranceadvisoryservices/sorhome"
+            }
+        ],
+        "ADS-AGE-003": [
+            {
+                "framework": "NIST SP 800-53 Rev. 5",
+                "control_id": "IA-5",
+                "description": "Authenticator management",
+                "relationship": "supporting",
+                "source": "https://csrc.nist.gov/pubs/sp/800/53/r5/upd1/final"
+            },
+            {
+                "framework": "ISO/IEC 27001:2022",
+                "control_id": "A.5.17",
+                "description": "Management of authentication credentials",
+                "relationship": "supporting",
+                "source": "https://www.iso.org/standard/27001"
+            },
+            {
+                "framework": "SOC 2 Type II",
+                "control_id": "CC6.1",
+                "description": "Logical and physical access security \u2014 password age policy",
+                "relationship": "supporting",
+                "source": "https://us.aicpa.org/interestareas/frc/assuranceadvisoryservices/sorhome"
+            }
+        ],
+        "ADS-AUTH-001": [
+            {
+                "framework": "NIST SP 800-53 Rev. 5",
+                "control_id": "SC-8",
+                "description": "Transmission confidentiality and integrity",
+                "relationship": "supporting",
+                "source": "https://csrc.nist.gov/pubs/sp/800/53/r5/upd1/final"
+            },
+            {
+                "framework": "ISO/IEC 27001:2022",
+                "control_id": "A.8.20",
+                "description": "Network security safeguards",
+                "relationship": "supporting",
+                "source": "https://www.iso.org/standard/27001"
+            },
+            {
+                "framework": "PCI DSS v4.0.1",
+                "control_id": "2.2.1",
+                "description": "Secure system configuration standards",
+                "relationship": "supporting",
+                "source": "https://www.pcisecuritystandards.org/document_library/"
+            },
+            {
+                "framework": "SOC 2 Type II",
+                "control_id": "CC6.1",
+                "description": "Logical and physical access security \u2014 Kerberos encryption",
+                "relationship": "supporting",
+                "source": "https://us.aicpa.org/interestareas/frc/assuranceadvisoryservices/sorhome"
+            }
+        ],
+        "ADS-AUTH-002": [
+            {
+                "framework": "NIST SP 800-53 Rev. 5",
+                "control_id": "SC-8",
+                "description": "Transmission confidentiality and integrity",
+                "relationship": "supporting",
+                "source": "https://csrc.nist.gov/pubs/sp/800/53/r5/upd1/final"
+            },
+            {
+                "framework": "NIST SP 800-53 Rev. 5",
+                "control_id": "IA-2",
+                "description": "Identification and authentication",
+                "relationship": "supporting",
+                "source": "https://csrc.nist.gov/pubs/sp/800/53/r5/upd1/final"
+            },
+            {
+                "framework": "ISO/IEC 27001:2022",
+                "control_id": "A.8.5",
+                "description": "Authentication security mechanisms",
+                "relationship": "supporting",
+                "source": "https://www.iso.org/standard/27001"
+            },
+            {
+                "framework": "PCI DSS v4.0.1",
+                "control_id": "2.2.1",
+                "description": "Secure system configuration standards",
+                "relationship": "supporting",
+                "source": "https://www.pcisecuritystandards.org/document_library/"
+            },
+            {
+                "framework": "SOC 2 Type II",
+                "control_id": "CC6.1",
+                "description": "Logical and physical access security \u2014 NTLM restrictions",
+                "relationship": "supporting",
+                "source": "https://us.aicpa.org/interestareas/frc/assuranceadvisoryservices/sorhome"
+            }
+        ],
+        "ADS-AUTH-003": [
+            {
+                "framework": "NIST SP 800-53 Rev. 5",
+                "control_id": "CM-6",
+                "description": "Configuration settings",
+                "relationship": "supporting",
+                "source": "https://csrc.nist.gov/pubs/sp/800/53/r5/upd1/final"
+            },
+            {
+                "framework": "NIST SP 800-53 Rev. 5",
+                "control_id": "IA-2",
+                "description": "Identification and authentication",
+                "relationship": "supporting",
+                "source": "https://csrc.nist.gov/pubs/sp/800/53/r5/upd1/final"
+            },
+            {
+                "framework": "ISO/IEC 27001:2022",
+                "control_id": "A.8.5",
+                "description": "Authentication security mechanisms",
+                "relationship": "supporting",
+                "source": "https://www.iso.org/standard/27001"
+            },
+            {
+                "framework": "ISO/IEC 27001:2022",
+                "control_id": "A.8.9",
+                "description": "Security configuration governance",
+                "relationship": "supporting",
+                "source": "https://www.iso.org/standard/27001"
+            },
+            {
+                "framework": "PCI DSS v4.0.1",
+                "control_id": "2.2.5",
+                "description": "Management of insecure services and protocols",
+                "relationship": "supporting",
+                "source": "https://www.pcisecuritystandards.org/document_library/"
+            },
+            {
+                "framework": "SOC 2 Type II",
+                "control_id": "CC6.1",
+                "description": "Logical and physical access security \u2014 LDAP signing",
+                "relationship": "supporting",
+                "source": "https://us.aicpa.org/interestareas/frc/assuranceadvisoryservices/sorhome"
+            }
+        ],
+        "ADS-AUTH-004": [
+            {
+                "framework": "NIST SP 800-53 Rev. 5",
+                "control_id": "SC-13",
+                "description": "Cryptographic protection",
+                "relationship": "supporting",
+                "source": "https://csrc.nist.gov/pubs/sp/800/53/r5/upd1/final"
+            },
+            {
+                "framework": "ISO/IEC 27001:2022",
+                "control_id": "A.8.24",
+                "description": "Cryptographic safeguards",
+                "relationship": "supporting",
+                "source": "https://www.iso.org/standard/27001"
+            },
+            {
+                "framework": "PCI DSS v4.0.1",
+                "control_id": "8.3.2",
+                "description": "Protection of authentication factors",
+                "relationship": "supporting",
+                "source": "https://www.pcisecuritystandards.org/document_library/"
+            },
+            {
+                "framework": "SOC 2 Type II",
+                "control_id": "CC6.1",
+                "description": "Logical and physical access security \u2014 LDAP channel binding",
+                "relationship": "supporting",
+                "source": "https://us.aicpa.org/interestareas/frc/assuranceadvisoryservices/sorhome"
+            }
+        ],
+        "ADS-AUTH-005": [
+            {
+                "framework": "NIST SP 800-53 Rev. 5",
+                "control_id": "SC-8",
+                "description": "Transmission confidentiality and integrity",
+                "relationship": "supporting",
+                "source": "https://csrc.nist.gov/pubs/sp/800/53/r5/upd1/final"
+            },
+            {
+                "framework": "ISO/IEC 27001:2022",
+                "control_id": "A.8.20",
+                "description": "Network security safeguards",
+                "relationship": "supporting",
+                "source": "https://www.iso.org/standard/27001"
+            },
+            {
+                "framework": "PCI DSS v4.0.1",
+                "control_id": "2.2.1",
+                "description": "Secure system configuration standards",
+                "relationship": "supporting",
+                "source": "https://www.pcisecuritystandards.org/document_library/"
+            },
+            {
+                "framework": "SOC 2 Type II",
+                "control_id": "CC6.1",
+                "description": "Logical and physical access security \u2014 smart card policy",
+                "relationship": "supporting",
+                "source": "https://us.aicpa.org/interestareas/frc/assuranceadvisoryservices/sorhome"
+            }
+        ],
+        "ADS-AUTH-006": [
+            {
+                "framework": "NIST SP 800-53 Rev. 5",
+                "control_id": "CM-7",
+                "description": "Least functionality",
+                "relationship": "supporting",
+                "source": "https://csrc.nist.gov/pubs/sp/800/53/r5/upd1/final"
+            },
+            {
+                "framework": "ISO/IEC 27001:2022",
+                "control_id": "A.8.9",
+                "description": "Security configuration governance",
+                "relationship": "supporting",
+                "source": "https://www.iso.org/standard/27001"
+            },
+            {
+                "framework": "ISO/IEC 27001:2022",
+                "control_id": "A.8.20",
+                "description": "Network security safeguards",
+                "relationship": "supporting",
+                "source": "https://www.iso.org/standard/27001"
+            },
+            {
+                "framework": "PCI DSS v4.0.1",
+                "control_id": "2.2.5",
+                "description": "Management of insecure services and protocols",
+                "relationship": "supporting",
+                "source": "https://www.pcisecuritystandards.org/document_library/"
+            },
+            {
+                "framework": "SOC 2 Type II",
+                "control_id": "CC6.1",
+                "description": "Logical and physical access security \u2014 authentication policy silos",
+                "relationship": "supporting",
+                "source": "https://us.aicpa.org/interestareas/frc/assuranceadvisoryservices/sorhome"
+            }
+        ],
+        "ADS-CHG-001": [
+            {
+                "framework": "NIST SP 800-53 Rev. 5",
+                "control_id": "CM-3",
+                "description": "Change register supports traceable configuration changes",
+                "relationship": "supporting",
+                "source": "https://csrc.nist.gov/pubs/sp/800/53/r5/upd1/final"
+            },
+            {
+                "framework": "SOC 2 Type II",
+                "control_id": "CC8.1",
+                "description": "Change management \u2014 AD change control",
+                "relationship": "supporting",
+                "source": "https://us.aicpa.org/interestareas/frc/assuranceadvisoryservices/sorhome"
+            }
+        ],
+        "ADS-CHG-002": [
+            {
+                "framework": "NIST SP 800-53 Rev. 5",
+                "control_id": "CM-3",
+                "description": "Change risk review supports controlled change decisions",
+                "relationship": "supporting",
+                "source": "https://csrc.nist.gov/pubs/sp/800/53/r5/upd1/final"
+            }
+        ],
+        "ADS-CHG-003": [
+            {
+                "framework": "NIST SP 800-53 Rev. 5",
+                "control_id": "CM-3",
+                "description": "Peer review supports reviewed configuration changes",
+                "relationship": "supporting",
+                "source": "https://csrc.nist.gov/pubs/sp/800/53/r5/upd1/final"
+            }
+        ],
+        "ADS-CHG-004": [
+            {
+                "framework": "NIST SP 800-53 Rev. 5",
+                "control_id": "CM-3",
+                "description": "Test evidence supports change validation",
+                "relationship": "supporting",
+                "source": "https://csrc.nist.gov/pubs/sp/800/53/r5/upd1/final"
+            }
+        ],
+        "ADS-CHG-005": [
+            {
+                "framework": "NIST SP 800-53 Rev. 5",
+                "control_id": "CM-3",
+                "description": "Rollback authorization supports change management",
+                "relationship": "supporting",
+                "source": "https://csrc.nist.gov/pubs/sp/800/53/r5/upd1/final"
+            }
+        ],
+        "ADS-CHG-006": [
+            {
+                "framework": "NIST SP 800-53 Rev. 5",
+                "control_id": "CM-3",
+                "description": "Post-change verification supports controlled changes",
+                "relationship": "supporting",
+                "source": "https://csrc.nist.gov/pubs/sp/800/53/r5/upd1/final"
+            }
+        ],
+        "ADS-CHG-007": [
+            {
+                "framework": "NIST SP 800-53 Rev. 5",
+                "control_id": "CM-3",
+                "description": "Emergency change review supports accountability for changes",
+                "relationship": "supporting",
+                "source": "https://csrc.nist.gov/pubs/sp/800/53/r5/upd1/final"
+            }
+        ],
+        "ADS-CHG-008": [
+            {
+                "framework": "NIST SP 800-53 Rev. 5",
+                "control_id": "CM-6",
+                "description": "Drift review supports monitoring and review of settings",
+                "relationship": "supporting",
+                "source": "https://csrc.nist.gov/pubs/sp/800/53/r5/upd1/final"
+            }
+        ],
+        "ADS-CHG-009": [
+            {
+                "framework": "NIST SP 800-53 Rev. 5",
+                "control_id": "CM-3",
+                "description": "Closure evidence supports change accountability",
+                "relationship": "supporting",
+                "source": "https://csrc.nist.gov/pubs/sp/800/53/r5/upd1/final"
+            }
+        ],
+        "ADS-CS-001": [
+            {
+                "framework": "NIST SP 800-53 Rev. 5",
+                "control_id": "CM-8",
+                "description": "Inventory of certificate authority components",
+                "relationship": "supporting",
+                "source": "https://csrc.nist.gov/pubs/sp/800/53/r5/upd1/final"
+            },
+            {
+                "framework": "ISO/IEC 27001:2022",
+                "control_id": "A.5.9",
+                "description": "Inventory of information and associated assets",
+                "relationship": "supporting",
+                "source": "https://www.iso.org/standard/27001"
+            },
+            {
+                "framework": "SOC 2 Type II",
+                "control_id": "CC6.7",
+                "description": "Data transmission integrity \u2014 CA configuration",
+                "relationship": "supporting",
+                "source": "https://us.aicpa.org/interestareas/frc/assuranceadvisoryservices/sorhome"
+            }
+        ],
+        "ADS-CS-002": [
+            {
+                "framework": "NIST SP 800-53 Rev. 5",
+                "control_id": "CM-6",
+                "description": "Approved security configuration settings",
+                "relationship": "supporting",
+                "source": "https://csrc.nist.gov/pubs/sp/800/53/r5/upd1/final"
+            },
+            {
+                "framework": "NIST SP 800-53 Rev. 5",
+                "control_id": "SC-17",
+                "description": "Certificate policy and trust governance",
+                "relationship": "supporting",
+                "source": "https://csrc.nist.gov/pubs/sp/800/53/r5/upd1/final"
+            },
+            {
+                "framework": "ISO/IEC 27001:2022",
+                "control_id": "A.8.9",
+                "description": "Configuration management",
+                "relationship": "supporting",
+                "source": "https://www.iso.org/standard/27001"
+            },
+            {
+                "framework": "PCI DSS v4.0.1",
+                "control_id": "2.2.1",
+                "description": "Supporting evidence for secure system configuration standards",
+                "relationship": "supporting",
+                "source": "https://www.pcisecuritystandards.org/document_library/"
+            },
+            {
+                "framework": "SOC 2 Type II",
+                "control_id": "CC6.7",
+                "description": "Data transmission integrity \u2014 certificate template security",
+                "relationship": "supporting",
+                "source": "https://us.aicpa.org/interestareas/frc/assuranceadvisoryservices/sorhome"
+            }
+        ],
+        "ADS-CS-003": [
+            {
+                "framework": "NIST SP 800-53 Rev. 5",
+                "control_id": "AC-3",
+                "description": "Enforcement of authorized access",
+                "relationship": "supporting",
+                "source": "https://csrc.nist.gov/pubs/sp/800/53/r5/upd1/final"
+            },
+            {
+                "framework": "ISO/IEC 27001:2022",
+                "control_id": "A.5.15",
+                "description": "Access control governance",
+                "relationship": "supporting",
+                "source": "https://www.iso.org/standard/27001"
+            },
+            {
+                "framework": "ISO/IEC 27001:2022",
+                "control_id": "A.5.18",
+                "description": "Access rights management",
+                "relationship": "supporting",
+                "source": "https://www.iso.org/standard/27001"
+            },
+            {
+                "framework": "PCI DSS v4.0.1",
+                "control_id": "7.2.3",
+                "description": "Authorization of access privileges",
+                "relationship": "supporting",
+                "source": "https://www.pcisecuritystandards.org/document_library/"
+            }
+        ],
+        "ADS-CS-004": [
+            {
+                "framework": "NIST SP 800-53 Rev. 5",
+                "control_id": "SC-17",
+                "description": "Certificate policy and trust governance",
+                "relationship": "supporting",
+                "source": "https://csrc.nist.gov/pubs/sp/800/53/r5/upd1/final"
+            },
+            {
+                "framework": "ISO/IEC 27001:2022",
+                "control_id": "A.8.24",
+                "description": "Use of cryptography",
+                "relationship": "supporting",
+                "source": "https://www.iso.org/standard/27001"
+            }
+        ],
+        "ADS-CS-005": [
+            {
+                "framework": "NIST SP 800-53 Rev. 5",
+                "control_id": "AC-6",
+                "description": "Least privilege for administrative access",
+                "relationship": "supporting",
+                "source": "https://csrc.nist.gov/pubs/sp/800/53/r5/upd1/final"
+            },
+            {
+                "framework": "ISO/IEC 27001:2022",
+                "control_id": "A.8.2",
+                "description": "Privileged access rights",
+                "relationship": "supporting",
+                "source": "https://www.iso.org/standard/27001"
+            },
+            {
+                "framework": "PCI DSS v4.0.1",
+                "control_id": "7.2.2",
+                "description": "Access assignment based on job function and least privilege",
+                "relationship": "supporting",
+                "source": "https://www.pcisecuritystandards.org/document_library/"
+            },
+            {
+                "framework": "PCI DSS v4.0.1",
+                "control_id": "7.2.4",
+                "description": "Periodic review of user accounts and access privileges",
+                "relationship": "supporting",
+                "source": "https://www.pcisecuritystandards.org/document_library/"
+            }
+        ],
+        "ADS-CS-006": [
+            {
+                "framework": "NIST SP 800-53 Rev. 5",
+                "control_id": "IA-5",
+                "description": "Management of authentication credentials",
+                "relationship": "supporting",
+                "source": "https://csrc.nist.gov/pubs/sp/800/53/r5/upd1/final"
+            },
+            {
+                "framework": "NIST SP 800-53 Rev. 5",
+                "control_id": "SC-17",
+                "description": "Certificate policy and trust governance",
+                "relationship": "supporting",
+                "source": "https://csrc.nist.gov/pubs/sp/800/53/r5/upd1/final"
+            },
+            {
+                "framework": "ISO/IEC 27001:2022",
+                "control_id": "A.8.5",
+                "description": "Secure authentication",
+                "relationship": "supporting",
+                "source": "https://www.iso.org/standard/27001"
+            },
+            {
+                "framework": "PCI DSS v4.0.1",
+                "control_id": "8.3.2",
+                "description": "Protection of authentication factors",
+                "relationship": "supporting",
+                "source": "https://www.pcisecuritystandards.org/document_library/"
+            }
+        ],
+        "ADS-CS-007": [
+            {
+                "framework": "NIST SP 800-53 Rev. 5",
+                "control_id": "IA-5(2)",
+                "description": "Public key authentication management",
+                "relationship": "supporting",
+                "source": "https://csrc.nist.gov/pubs/sp/800/53/r5/upd1/final"
+            },
+            {
+                "framework": "ISO/IEC 27001:2022",
+                "control_id": "A.5.16",
+                "description": "Identity management",
+                "relationship": "supporting",
+                "source": "https://www.iso.org/standard/27001"
+            },
+            {
+                "framework": "ISO/IEC 27001:2022",
+                "control_id": "A.8.5",
+                "description": "Secure authentication",
+                "relationship": "supporting",
+                "source": "https://www.iso.org/standard/27001"
+            }
+        ],
+        "ADS-CS-008": [
+            {
+                "framework": "NIST SP 800-53 Rev. 5",
+                "control_id": "SC-8",
+                "description": "Protection of information in transit",
+                "relationship": "supporting",
+                "source": "https://csrc.nist.gov/pubs/sp/800/53/r5/upd1/final"
+            },
+            {
+                "framework": "ISO/IEC 27001:2022",
+                "control_id": "A.8.24",
+                "description": "Use of cryptography",
+                "relationship": "supporting",
+                "source": "https://www.iso.org/standard/27001"
+            }
+        ],
+        "ADS-CS-009": [
+            {
+                "framework": "NIST SP 800-53 Rev. 5",
+                "control_id": "SC-12",
+                "description": "Cryptographic key management and protection",
+                "relationship": "supporting",
+                "source": "https://csrc.nist.gov/pubs/sp/800/53/r5/upd1/final"
+            },
+            {
+                "framework": "ISO/IEC 27001:2022",
+                "control_id": "A.8.24",
+                "description": "Use of cryptography",
+                "relationship": "supporting",
+                "source": "https://www.iso.org/standard/27001"
+            }
+        ],
+        "ADS-CS-010": [
+            {
+                "framework": "NIST SP 800-53 Rev. 5",
+                "control_id": "SC-13",
+                "description": "Approved cryptographic safeguards",
+                "relationship": "supporting",
+                "source": "https://csrc.nist.gov/pubs/sp/800/53/r5/upd1/final"
+            },
+            {
+                "framework": "NIST SP 800-53 Rev. 5",
+                "control_id": "CM-6",
+                "description": "Approved security configuration settings",
+                "relationship": "supporting",
+                "source": "https://csrc.nist.gov/pubs/sp/800/53/r5/upd1/final"
+            },
+            {
+                "framework": "ISO/IEC 27001:2022",
+                "control_id": "A.8.24",
+                "description": "Use of cryptography",
+                "relationship": "supporting",
+                "source": "https://www.iso.org/standard/27001"
+            },
+            {
+                "framework": "ISO/IEC 27001:2022",
+                "control_id": "A.8.9",
+                "description": "Configuration management",
+                "relationship": "supporting",
+                "source": "https://www.iso.org/standard/27001"
+            },
+            {
+                "framework": "PCI DSS v4.0.1",
+                "control_id": "2.2.1",
+                "description": "Supporting evidence for secure system configuration standards",
+                "relationship": "supporting",
+                "source": "https://www.pcisecuritystandards.org/document_library/"
+            }
+        ],
+        "ADS-CS-011": [
+            {
+                "framework": "NIST SP 800-53 Rev. 5",
+                "control_id": "IA-5",
+                "description": "Management of authentication credentials",
+                "relationship": "supporting",
+                "source": "https://csrc.nist.gov/pubs/sp/800/53/r5/upd1/final"
+            },
+            {
+                "framework": "NIST SP 800-53 Rev. 5",
+                "control_id": "SC-17",
+                "description": "Certificate policy and trust governance",
+                "relationship": "supporting",
+                "source": "https://csrc.nist.gov/pubs/sp/800/53/r5/upd1/final"
+            },
+            {
+                "framework": "ISO/IEC 27001:2022",
+                "control_id": "A.8.24",
+                "description": "Use of cryptography",
+                "relationship": "supporting",
+                "source": "https://www.iso.org/standard/27001"
+            }
+        ],
+        "ADS-CS-012": [
+            {
+                "framework": "NIST SP 800-53 Rev. 5",
+                "control_id": "IA-5(2)",
+                "description": "Public key authentication management",
+                "relationship": "supporting",
+                "source": "https://csrc.nist.gov/pubs/sp/800/53/r5/upd1/final"
+            },
+            {
+                "framework": "ISO/IEC 27001:2022",
+                "control_id": "A.8.24",
+                "description": "Use of cryptography",
+                "relationship": "supporting",
+                "source": "https://www.iso.org/standard/27001"
+            }
+        ],
+        "ADS-CS-013": [
+            {
+                "framework": "NIST SP 800-53 Rev. 5",
+                "control_id": "AU-2",
+                "description": "Security event logging requirements",
+                "relationship": "supporting",
+                "source": "https://csrc.nist.gov/pubs/sp/800/53/r5/upd1/final"
+            },
+            {
+                "framework": "NIST SP 800-53 Rev. 5",
+                "control_id": "AU-12",
+                "description": "Generation of security audit records",
+                "relationship": "supporting",
+                "source": "https://csrc.nist.gov/pubs/sp/800/53/r5/upd1/final"
+            },
+            {
+                "framework": "ISO/IEC 27001:2022",
+                "control_id": "A.8.15",
+                "description": "Security logging",
+                "relationship": "supporting",
+                "source": "https://www.iso.org/standard/27001"
+            },
+            {
+                "framework": "ISO/IEC 27001:2022",
+                "control_id": "A.8.16",
+                "description": "Monitoring activities",
+                "relationship": "supporting",
+                "source": "https://www.iso.org/standard/27001"
+            },
+            {
+                "framework": "PCI DSS v4.0.1",
+                "control_id": "10.2.1",
+                "description": "Security audit logging coverage",
+                "relationship": "supporting",
+                "source": "https://www.pcisecuritystandards.org/document_library/"
+            },
+            {
+                "framework": "PCI DSS v4.0.1",
+                "control_id": "10.4.1",
+                "description": "Review of applicable security audit logs",
+                "relationship": "supporting",
+                "source": "https://www.pcisecuritystandards.org/document_library/"
+            }
+        ],
+        "ADS-CS-014": [
+            {
+                "framework": "NIST SP 800-53 Rev. 5",
+                "control_id": "CP-9",
+                "description": "System backup requirements",
+                "relationship": "supporting",
+                "source": "https://csrc.nist.gov/pubs/sp/800/53/r5/upd1/final"
+            },
+            {
+                "framework": "NIST SP 800-53 Rev. 5",
+                "control_id": "CP-10",
+                "description": "System recovery and reconstitution",
+                "relationship": "supporting",
+                "source": "https://csrc.nist.gov/pubs/sp/800/53/r5/upd1/final"
+            },
+            {
+                "framework": "ISO/IEC 27001:2022",
+                "control_id": "A.8.13",
+                "description": "Information backup",
+                "relationship": "supporting",
+                "source": "https://www.iso.org/standard/27001"
+            }
+        ],
+        "ADS-CS-015": [
+            {
+                "framework": "NIST SP 800-53 Rev. 5",
+                "control_id": "IA-5",
+                "description": "Management of authentication credentials",
+                "relationship": "supporting",
+                "source": "https://csrc.nist.gov/pubs/sp/800/53/r5/upd1/final"
+            },
+            {
+                "framework": "NIST SP 800-53 Rev. 5",
+                "control_id": "SC-17",
+                "description": "Certificate policy and trust governance",
+                "relationship": "supporting",
+                "source": "https://csrc.nist.gov/pubs/sp/800/53/r5/upd1/final"
+            },
+            {
+                "framework": "ISO/IEC 27001:2022",
+                "control_id": "A.8.24",
+                "description": "Use of cryptography",
+                "relationship": "supporting",
+                "source": "https://www.iso.org/standard/27001"
+            }
+        ],
+        "ADS-DAT-001": [
+            {
+                "framework": "NIST SP 800-53 Rev. 5",
+                "control_id": "CA-2",
+                "description": "Evidence scope approval supports assessment planning",
+                "relationship": "supporting",
+                "source": "https://csrc.nist.gov/pubs/sp/800/53/r5/upd1/final"
+            }
+        ],
+        "ADS-DAT-002": [
+            {
+                "framework": "NIST SP 800-53 Rev. 5",
+                "control_id": "CA-2",
+                "description": "Owner approval supports documented assessment authorization",
+                "relationship": "supporting",
+                "source": "https://csrc.nist.gov/pubs/sp/800/53/r5/upd1/final"
+            }
+        ],
+        "ADS-DAT-003": [
+            {
+                "framework": "NIST SP 800-53 Rev. 5",
+                "control_id": "CA-2",
+                "description": "Provenance records support accountable assessment evidence",
+                "relationship": "supporting",
+                "source": "https://csrc.nist.gov/pubs/sp/800/53/r5/upd1/final"
+            }
+        ],
+        "ADS-DAT-004": [
+            {
+                "framework": "NIST SP 800-53 Rev. 5",
+                "control_id": "CA-7",
+                "description": "Evidence currency review supports ongoing assessment",
+                "relationship": "supporting",
+                "source": "https://csrc.nist.gov/pubs/sp/800/53/r5/upd1/final"
+            }
+        ],
+        "ADS-DAT-005": [
+            {
+                "framework": "NIST SP 800-53 Rev. 5",
+                "control_id": "AC-3",
+                "description": "Evidence access restrictions support authorization enforcement",
+                "relationship": "supporting",
+                "source": "https://csrc.nist.gov/pubs/sp/800/53/r5/upd1/final"
+            }
+        ],
+        "ADS-DAT-006": [
+            {
+                "framework": "NIST SP 800-53 Rev. 5",
+                "control_id": "SI-12(1)",
+                "description": "Evidence minimization supports limiting personal data",
+                "relationship": "supporting",
+                "source": "https://csrc.nist.gov/pubs/sp/800/53/r5/upd1/final"
+            }
+        ],
+        "ADS-DAT-007": [
+            {
+                "framework": "NIST SP 800-53 Rev. 5",
+                "control_id": "SI-12",
+                "description": "Retention schedule supports managed information retention",
+                "relationship": "supporting",
+                "source": "https://csrc.nist.gov/pubs/sp/800/53/r5/upd1/final"
+            }
+        ],
+        "ADS-DAT-008": [
+            {
+                "framework": "NIST SP 800-53 Rev. 5",
+                "control_id": "MP-6",
+                "description": "Evidence disposal records support secure media disposition",
+                "relationship": "supporting",
+                "source": "https://csrc.nist.gov/pubs/sp/800/53/r5/upd1/final"
+            }
+        ],
+        "ADS-DAT-009": [
+            {
+                "framework": "NIST SP 800-53 Rev. 5",
+                "control_id": "CA-2",
+                "description": "Evidence exceptions support documented assessment limitations",
+                "relationship": "supporting",
+                "source": "https://csrc.nist.gov/pubs/sp/800/53/r5/upd1/final"
+            }
+        ],
+        "ADS-DC-001": [
+            {
+                "framework": "NIST SP 800-53 Rev. 5",
+                "control_id": "SI-2",
+                "description": "Flaw remediation",
+                "relationship": "supporting",
+                "source": "https://csrc.nist.gov/pubs/sp/800/53/r5/upd1/final"
+            },
+            {
+                "framework": "ISO/IEC 27001:2022",
+                "control_id": "A.8.8",
+                "description": "Technical vulnerability remediation",
+                "relationship": "supporting",
+                "source": "https://www.iso.org/standard/27001"
+            },
+            {
+                "framework": "PCI DSS v4.0.1",
+                "control_id": "6.3.3",
+                "description": "Security patch deployment",
+                "relationship": "supporting",
+                "source": "https://www.pcisecuritystandards.org/document_library/"
+            },
+            {
+                "framework": "SOC 2 Type II",
+                "control_id": "CC6.8",
+                "description": "Unauthorized software prevention \u2014 DC hardening",
+                "relationship": "supporting",
+                "source": "https://us.aicpa.org/interestareas/frc/assuranceadvisoryservices/sorhome"
+            }
+        ],
+        "ADS-DC-002": [
+            {
+                "framework": "NIST SP 800-53 Rev. 5",
+                "control_id": "SI-3",
+                "description": "Malicious code protection",
+                "relationship": "supporting",
+                "source": "https://csrc.nist.gov/pubs/sp/800/53/r5/upd1/final"
+            },
+            {
+                "framework": "ISO/IEC 27001:2022",
+                "control_id": "A.8.7",
+                "description": "Malware prevention and protection",
+                "relationship": "supporting",
+                "source": "https://www.iso.org/standard/27001"
+            },
+            {
+                "framework": "PCI DSS v4.0.1",
+                "control_id": "5.2.1",
+                "description": "Malware protection deployment",
+                "relationship": "supporting",
+                "source": "https://www.pcisecuritystandards.org/document_library/"
+            },
+            {
+                "framework": "SOC 2 Type II",
+                "control_id": "CC7.2",
+                "description": "Monitoring system components \u2014 DC patch management",
+                "relationship": "supporting",
+                "source": "https://us.aicpa.org/interestareas/frc/assuranceadvisoryservices/sorhome"
+            }
+        ],
+        "ADS-DC-003": [
+            {
+                "framework": "NIST SP 800-53 Rev. 5",
+                "control_id": "SC-7",
+                "description": "Boundary protection",
+                "relationship": "supporting",
+                "source": "https://csrc.nist.gov/pubs/sp/800/53/r5/upd1/final"
+            },
+            {
+                "framework": "ISO/IEC 27001:2022",
+                "control_id": "A.8.20",
+                "description": "Network security safeguards",
+                "relationship": "supporting",
+                "source": "https://www.iso.org/standard/27001"
+            },
+            {
+                "framework": "PCI DSS v4.0.1",
+                "control_id": "1.2.1",
+                "description": "Network security configuration standards",
+                "relationship": "supporting",
+                "source": "https://www.pcisecuritystandards.org/document_library/"
+            }
+        ],
+        "ADS-DC-004": [
+            {
+                "framework": "NIST SP 800-53 Rev. 5",
+                "control_id": "AC-6",
+                "description": "Least privilege",
+                "relationship": "supporting",
+                "source": "https://csrc.nist.gov/pubs/sp/800/53/r5/upd1/final"
+            },
+            {
+                "framework": "ISO/IEC 27001:2022",
+                "control_id": "A.8.2",
+                "description": "Governance of privileged permissions",
+                "relationship": "supporting",
+                "source": "https://www.iso.org/standard/27001"
+            },
+            {
+                "framework": "PCI DSS v4.0.1",
+                "control_id": "7.2.2",
+                "description": "Least privilege access assignment",
+                "relationship": "supporting",
+                "source": "https://www.pcisecuritystandards.org/document_library/"
+            }
+        ],
+        "ADS-DC-005": [
+            {
+                "framework": "NIST SP 800-53 Rev. 5",
+                "control_id": "CP-9",
+                "description": "System backup",
+                "relationship": "supporting",
+                "source": "https://csrc.nist.gov/pubs/sp/800/53/r5/upd1/final"
+            },
+            {
+                "framework": "NIST SP 800-53 Rev. 5",
+                "control_id": "CP-10",
+                "description": "System recovery and reconstitution",
+                "relationship": "supporting",
+                "source": "https://csrc.nist.gov/pubs/sp/800/53/r5/upd1/final"
+            },
+            {
+                "framework": "ISO/IEC 27001:2022",
+                "control_id": "A.8.13",
+                "description": "System backup and recovery",
+                "relationship": "supporting",
+                "source": "https://www.iso.org/standard/27001"
+            }
+        ],
+        "ADS-DNS-001": [
+            {
+                "framework": "NIST SP 800-53 Rev. 5",
+                "control_id": "CM-8",
+                "description": "DNS asset inventory supports component accountability",
+                "relationship": "supporting",
+                "source": "https://csrc.nist.gov/pubs/sp/800/53/r5/upd1/final"
+            },
+            {
+                "framework": "SOC 2 Type II",
+                "control_id": "CC6.6",
+                "description": "System boundaries \u2014 DNS zone security",
+                "relationship": "supporting",
+                "source": "https://us.aicpa.org/interestareas/frc/assuranceadvisoryservices/sorhome"
+            }
+        ],
+        "ADS-DNS-002": [
+            {
+                "framework": "NIST SP 800-53 Rev. 5",
+                "control_id": "CM-8",
+                "description": "DNS zone lifecycle supports maintenance of inventory records",
+                "relationship": "supporting",
+                "source": "https://csrc.nist.gov/pubs/sp/800/53/r5/upd1/final"
+            }
+        ],
+        "ADS-DNS-003": [
+            {
+                "framework": "NIST SP 800-53 Rev. 5",
+                "control_id": "CM-3",
+                "description": "DNS change authorization supports controlled changes",
+                "relationship": "supporting",
+                "source": "https://csrc.nist.gov/pubs/sp/800/53/r5/upd1/final"
+            }
+        ],
+        "ADS-DNS-004": [
+            {
+                "framework": "NIST SP 800-53 Rev. 5",
+                "control_id": "SC-22",
+                "description": "DNS resilience review supports resilient name resolution",
+                "relationship": "supporting",
+                "source": "https://csrc.nist.gov/pubs/sp/800/53/r5/upd1/final"
+            }
+        ],
+        "ADS-DNS-005": [
+            {
+                "framework": "NIST SP 800-53 Rev. 5",
+                "control_id": "CM-6",
+                "description": "DNS update policy review supports managed configuration settings",
+                "relationship": "supporting",
+                "source": "https://csrc.nist.gov/pubs/sp/800/53/r5/upd1/final"
+            }
+        ],
+        "ADS-DNS-006": [
+            {
+                "framework": "NIST SP 800-53 Rev. 5",
+                "control_id": "CM-6",
+                "description": "DNS forwarding policy review supports managed settings",
+                "relationship": "supporting",
+                "source": "https://csrc.nist.gov/pubs/sp/800/53/r5/upd1/final"
+            }
+        ],
+        "ADS-DNS-007": [
+            {
+                "framework": "NIST SP 800-53 Rev. 5",
+                "control_id": "AU-6",
+                "description": "DNS monitoring records support audit review",
+                "relationship": "supporting",
+                "source": "https://csrc.nist.gov/pubs/sp/800/53/r5/upd1/final"
+            }
+        ],
+        "ADS-DNS-008": [
+            {
+                "framework": "NIST SP 800-53 Rev. 5",
+                "control_id": "CP-9",
+                "description": "DNS backup verification supports backup assurance",
+                "relationship": "supporting",
+                "source": "https://csrc.nist.gov/pubs/sp/800/53/r5/upd1/final"
+            }
+        ],
+        "ADS-DNS-009": [
+            {
+                "framework": "NIST SP 800-53 Rev. 5",
+                "control_id": "CM-8",
+                "description": "DNS retirement verification supports inventory maintenance",
+                "relationship": "supporting",
+                "source": "https://csrc.nist.gov/pubs/sp/800/53/r5/upd1/final"
+            }
+        ],
+        "ADS-END-001": [
+            {
+                "framework": "NIST SP 800-53 Rev. 5",
+                "control_id": "CM-8",
+                "description": "Endpoint enrollment records support accountable component inventory",
+                "relationship": "supporting",
+                "source": "https://csrc.nist.gov/pubs/sp/800/53/r5/upd1/final"
+            },
+            {
+                "framework": "SOC 2 Type II",
+                "control_id": "CC7.2",
+                "description": "Monitoring system components \u2014 endpoint compliance",
+                "relationship": "supporting",
+                "source": "https://us.aicpa.org/interestareas/frc/assuranceadvisoryservices/sorhome"
+            }
+        ],
+        "ADS-END-002": [
+            {
+                "framework": "NIST SP 800-53 Rev. 5",
+                "control_id": "CM-8",
+                "description": "Endpoint reconciliation supports inventory accuracy",
+                "relationship": "supporting",
+                "source": "https://csrc.nist.gov/pubs/sp/800/53/r5/upd1/final"
+            }
+        ],
+        "ADS-END-003": [
+            {
+                "framework": "NIST SP 800-53 Rev. 5",
+                "control_id": "CM-8",
+                "description": "Endpoint ownership supports component accountability",
+                "relationship": "supporting",
+                "source": "https://csrc.nist.gov/pubs/sp/800/53/r5/upd1/final"
+            }
+        ],
+        "ADS-END-004": [
+            {
+                "framework": "NIST SP 800-53 Rev. 5",
+                "control_id": "CM-2",
+                "description": "Endpoint baseline evidence supports baseline management",
+                "relationship": "supporting",
+                "source": "https://csrc.nist.gov/pubs/sp/800/53/r5/upd1/final"
+            }
+        ],
+        "ADS-END-005": [
+            {
+                "framework": "NIST SP 800-53 Rev. 5",
+                "control_id": "SI-2",
+                "description": "Patch exception follow-up supports flaw remediation governance",
+                "relationship": "supporting",
+                "source": "https://csrc.nist.gov/pubs/sp/800/53/r5/upd1/final"
+            }
+        ],
+        "ADS-END-006": [
+            {
+                "framework": "NIST SP 800-53 Rev. 5",
+                "control_id": "SI-3",
+                "description": "Protection health review supports protective software assurance",
+                "relationship": "supporting",
+                "source": "https://csrc.nist.gov/pubs/sp/800/53/r5/upd1/final"
+            }
+        ],
+        "ADS-END-007": [
+            {
+                "framework": "NIST SP 800-53 Rev. 5",
+                "control_id": "SC-28",
+                "description": "Endpoint storage protection evidence supports protection of stored information",
+                "relationship": "supporting",
+                "source": "https://csrc.nist.gov/pubs/sp/800/53/r5/upd1/final"
+            }
+        ],
+        "ADS-END-008": [
+            {
+                "framework": "NIST SP 800-53 Rev. 5",
+                "control_id": "CM-8",
+                "description": "Retirement verification supports inventory lifecycle maintenance",
+                "relationship": "supporting",
+                "source": "https://csrc.nist.gov/pubs/sp/800/53/r5/upd1/final"
+            }
+        ],
+        "ADS-END-009": [
+            {
+                "framework": "NIST SP 800-53 Rev. 5",
+                "control_id": "SA-22",
+                "description": "Endpoint support lifecycle review supports management of unsupported components",
+                "relationship": "supporting",
+                "source": "https://csrc.nist.gov/pubs/sp/800/53/r5/upd1/final"
+            }
+        ],
+        "ADS-FED-001": [
+            {
+                "framework": "NIST SP 800-53 Rev. 5",
+                "control_id": "CM-8",
+                "description": "Federation inventory supports component and integration accountability",
+                "relationship": "supporting",
+                "source": "https://csrc.nist.gov/pubs/sp/800/53/r5/upd1/final"
+            },
+            {
+                "framework": "SOC 2 Type II",
+                "control_id": "CC6.6",
+                "description": "System boundaries \u2014 trust relationship security",
+                "relationship": "supporting",
+                "source": "https://us.aicpa.org/interestareas/frc/assuranceadvisoryservices/sorhome"
+            }
+        ],
+        "ADS-FED-002": [
+            {
+                "framework": "NIST SP 800-53 Rev. 5",
+                "control_id": "CA-3",
+                "description": "Federation ownership supports accountable information exchange",
+                "relationship": "supporting",
+                "source": "https://csrc.nist.gov/pubs/sp/800/53/r5/upd1/final"
+            }
+        ],
+        "ADS-FED-003": [
+            {
+                "framework": "NIST SP 800-53 Rev. 5",
+                "control_id": "CA-3",
+                "description": "Federation agreements support authorized information exchange",
+                "relationship": "supporting",
+                "source": "https://csrc.nist.gov/pubs/sp/800/53/r5/upd1/final"
+            }
+        ],
+        "ADS-FED-004": [
+            {
+                "framework": "NIST SP 800-53 Rev. 5",
+                "control_id": "CA-3",
+                "description": "Approved federated attributes support controlled information exchange",
+                "relationship": "supporting",
+                "source": "https://csrc.nist.gov/pubs/sp/800/53/r5/upd1/final"
+            }
+        ],
+        "ADS-FED-005": [
+            {
+                "framework": "NIST SP 800-53 Rev. 5",
+                "control_id": "SC-12",
+                "description": "Signing-key lifecycle governance supports cryptographic key management",
+                "relationship": "supporting",
+                "source": "https://csrc.nist.gov/pubs/sp/800/53/r5/upd1/final"
+            }
+        ],
+        "ADS-FED-006": [
+            {
+                "framework": "NIST SP 800-53 Rev. 5",
+                "control_id": "SC-17",
+                "description": "Expiry monitoring supports certificate management",
+                "relationship": "supporting",
+                "source": "https://csrc.nist.gov/pubs/sp/800/53/r5/upd1/final"
+            }
+        ],
+        "ADS-FED-007": [
+            {
+                "framework": "NIST SP 800-53 Rev. 5",
+                "control_id": "CA-3",
+                "description": "Termination records support review of information exchange agreements",
+                "relationship": "supporting",
+                "source": "https://csrc.nist.gov/pubs/sp/800/53/r5/upd1/final"
+            }
+        ],
+        "ADS-FED-008": [
+            {
+                "framework": "NIST SP 800-53 Rev. 5",
+                "control_id": "CM-3",
+                "description": "Federation change validation supports controlled configuration changes",
+                "relationship": "supporting",
+                "source": "https://csrc.nist.gov/pubs/sp/800/53/r5/upd1/final"
+            }
+        ],
+        "ADS-FED-009": [
+            {
+                "framework": "NIST SP 800-53 Rev. 5",
+                "control_id": "CP-4",
+                "description": "Federation outage exercises support continuity testing",
+                "relationship": "supporting",
+                "source": "https://csrc.nist.gov/pubs/sp/800/53/r5/upd1/final"
+            }
+        ],
+        "ADS-GPO-001": [
+            {
+                "framework": "NIST SP 800-53 Rev. 5",
+                "control_id": "CM-3",
+                "description": "Configuration change control",
+                "relationship": "supporting",
+                "source": "https://csrc.nist.gov/pubs/sp/800/53/r5/upd1/final"
+            },
+            {
+                "framework": "ISO/IEC 27001:2022",
+                "control_id": "A.8.32",
+                "description": "Controlled configuration changes",
+                "relationship": "supporting",
+                "source": "https://www.iso.org/standard/27001"
+            },
+            {
+                "framework": "PCI DSS v4.0.1",
+                "control_id": "6.5.1",
+                "description": "Controlled production changes",
+                "relationship": "supporting",
+                "source": "https://www.pcisecuritystandards.org/document_library/"
+            }
+        ],
+        "ADS-GPO-002": [
+            {
+                "framework": "NIST SP 800-53 Rev. 5",
+                "control_id": "CM-5",
+                "description": "Access restrictions for change",
+                "relationship": "supporting",
+                "source": "https://csrc.nist.gov/pubs/sp/800/53/r5/upd1/final"
+            },
+            {
+                "framework": "ISO/IEC 27001:2022",
+                "control_id": "A.8.2",
+                "description": "Governance of privileged permissions",
+                "relationship": "supporting",
+                "source": "https://www.iso.org/standard/27001"
+            },
+            {
+                "framework": "PCI DSS v4.0.1",
+                "control_id": "7.2.2",
+                "description": "Least privilege access assignment",
+                "relationship": "supporting",
+                "source": "https://www.pcisecuritystandards.org/document_library/"
+            }
+        ],
+        "ADS-GPO-003": [
+            {
+                "framework": "NIST SP 800-53 Rev. 5",
+                "control_id": "CM-2",
+                "description": "Baseline configuration",
+                "relationship": "supporting",
+                "source": "https://csrc.nist.gov/pubs/sp/800/53/r5/upd1/final"
+            },
+            {
+                "framework": "NIST SP 800-53 Rev. 5",
+                "control_id": "CM-6",
+                "description": "Configuration settings",
+                "relationship": "supporting",
+                "source": "https://csrc.nist.gov/pubs/sp/800/53/r5/upd1/final"
+            },
+            {
+                "framework": "ISO/IEC 27001:2022",
+                "control_id": "A.8.9",
+                "description": "Security configuration governance",
+                "relationship": "supporting",
+                "source": "https://www.iso.org/standard/27001"
+            },
+            {
+                "framework": "PCI DSS v4.0.1",
+                "control_id": "2.2.1",
+                "description": "Secure system configuration standards",
+                "relationship": "supporting",
+                "source": "https://www.pcisecuritystandards.org/document_library/"
+            }
+        ],
+        "ADS-GPO-004": [
+            {
+                "framework": "NIST SP 800-53 Rev. 5",
+                "control_id": "CP-9",
+                "description": "System backup",
+                "relationship": "supporting",
+                "source": "https://csrc.nist.gov/pubs/sp/800/53/r5/upd1/final"
+            },
+            {
+                "framework": "ISO/IEC 27001:2022",
+                "control_id": "A.8.13",
+                "description": "System backup and recovery",
+                "relationship": "supporting",
+                "source": "https://www.iso.org/standard/27001"
+            }
+        ],
+        "ADS-GPO-005": [
+            {
+                "framework": "NIST SP 800-53 Rev. 5",
+                "control_id": "CM-3",
+                "description": "Configuration change control",
+                "relationship": "supporting",
+                "source": "https://csrc.nist.gov/pubs/sp/800/53/r5/upd1/final"
+            },
+            {
+                "framework": "ISO/IEC 27001:2022",
+                "control_id": "A.8.9",
+                "description": "Security configuration governance",
+                "relationship": "supporting",
+                "source": "https://www.iso.org/standard/27001"
+            },
+            {
+                "framework": "ISO/IEC 27001:2022",
+                "control_id": "A.8.32",
+                "description": "Controlled configuration changes",
+                "relationship": "supporting",
+                "source": "https://www.iso.org/standard/27001"
+            },
+            {
+                "framework": "PCI DSS v4.0.1",
+                "control_id": "6.5.1",
+                "description": "Controlled production changes",
+                "relationship": "supporting",
+                "source": "https://www.pcisecuritystandards.org/document_library/"
+            }
+        ],
+        "ADS-GPO-006": [
+            {
+                "framework": "NIST SP 800-53 Rev. 5",
+                "control_id": "CM-9",
+                "description": "Configuration management responsibilities",
+                "relationship": "supporting",
+                "source": "https://csrc.nist.gov/pubs/sp/800/53/r5/upd1/final"
+            },
+            {
+                "framework": "ISO/IEC 27001:2022",
+                "control_id": "A.5.2",
+                "description": "Security roles and responsibilities",
+                "relationship": "supporting",
+                "source": "https://www.iso.org/standard/27001"
+            }
+        ],
+        "ADS-GPO-007": [
+            {
+                "framework": "NIST SP 800-53 Rev. 5",
+                "control_id": "AC-6",
+                "description": "Least privilege",
+                "relationship": "supporting",
+                "source": "https://csrc.nist.gov/pubs/sp/800/53/r5/upd1/final"
+            },
+            {
+                "framework": "NIST SP 800-53 Rev. 5",
+                "control_id": "CM-5",
+                "description": "Access restrictions for change",
+                "relationship": "supporting",
+                "source": "https://csrc.nist.gov/pubs/sp/800/53/r5/upd1/final"
+            },
+            {
+                "framework": "ISO/IEC 27001:2022",
+                "control_id": "A.8.2",
+                "description": "Privileged access governance",
+                "relationship": "supporting",
+                "source": "https://www.iso.org/standard/27001"
+            }
+        ],
+        "ADS-GPO-008": [
+            {
+                "framework": "NIST SP 800-53 Rev. 5",
+                "control_id": "SI-7",
+                "description": "Configuration information integrity",
+                "relationship": "supporting",
+                "source": "https://csrc.nist.gov/pubs/sp/800/53/r5/upd1/final"
+            },
+            {
+                "framework": "ISO/IEC 27001:2022",
+                "control_id": "A.8.9",
+                "description": "Configuration integrity governance",
+                "relationship": "supporting",
+                "source": "https://www.iso.org/standard/27001"
+            }
+        ],
+        "ADS-GPO-009": [
+            {
+                "framework": "NIST SP 800-53 Rev. 5",
+                "control_id": "CM-3",
+                "description": "Configuration change authorization",
+                "relationship": "supporting",
+                "source": "https://csrc.nist.gov/pubs/sp/800/53/r5/upd1/final"
+            },
+            {
+                "framework": "NIST SP 800-53 Rev. 5",
+                "control_id": "CM-5",
+                "description": "Access restrictions for change",
+                "relationship": "supporting",
+                "source": "https://csrc.nist.gov/pubs/sp/800/53/r5/upd1/final"
+            },
+            {
+                "framework": "ISO/IEC 27001:2022",
+                "control_id": "A.8.32",
+                "description": "Controlled configuration changes",
+                "relationship": "supporting",
+                "source": "https://www.iso.org/standard/27001"
+            },
+            {
+                "framework": "SOC 2 Type II",
+                "control_id": "CC8.1",
+                "description": "Change management \u2014 GPO link authorization",
+                "relationship": "supporting",
+                "source": "https://us.aicpa.org/interestareas/frc/assuranceadvisoryservices/sorhome"
+            }
+        ],
+        "ADS-GPO-010": [
+            {
+                "framework": "NIST SP 800-53 Rev. 5",
+                "control_id": "CM-3",
+                "description": "Configuration change monitoring",
+                "relationship": "supporting",
+                "source": "https://csrc.nist.gov/pubs/sp/800/53/r5/upd1/final"
+            },
+            {
+                "framework": "NIST SP 800-53 Rev. 5",
+                "control_id": "AU-6",
+                "description": "Audit record review and analysis",
+                "relationship": "supporting",
+                "source": "https://csrc.nist.gov/pubs/sp/800/53/r5/upd1/final"
+            },
+            {
+                "framework": "ISO/IEC 27001:2022",
+                "control_id": "A.8.15",
+                "description": "Security event logging",
+                "relationship": "supporting",
+                "source": "https://www.iso.org/standard/27001"
+            },
+            {
+                "framework": "ISO/IEC 27001:2022",
+                "control_id": "A.8.16",
+                "description": "Security monitoring activities",
+                "relationship": "supporting",
+                "source": "https://www.iso.org/standard/27001"
+            }
+        ],
+        "ADS-GPO-011": [
+            {
+                "framework": "NIST SP 800-53 Rev. 5",
+                "control_id": "AC-3",
+                "description": "Access enforcement governance",
+                "relationship": "supporting",
+                "source": "https://csrc.nist.gov/pubs/sp/800/53/r5/upd1/final"
+            },
+            {
+                "framework": "ISO/IEC 27001:2022",
+                "control_id": "A.5.15",
+                "description": "Access control governance",
+                "relationship": "supporting",
+                "source": "https://www.iso.org/standard/27001"
+            }
+        ],
+        "ADS-GPO-012": [
+            {
+                "framework": "NIST SP 800-53 Rev. 5",
+                "control_id": "CM-6",
+                "description": "Configuration settings and exceptions",
+                "relationship": "supporting",
+                "source": "https://csrc.nist.gov/pubs/sp/800/53/r5/upd1/final"
+            },
+            {
+                "framework": "ISO/IEC 27001:2022",
+                "control_id": "A.8.9",
+                "description": "Configuration exception governance",
+                "relationship": "supporting",
+                "source": "https://www.iso.org/standard/27001"
+            }
+        ],
+        "ADS-GPO-013": [
+            {
+                "framework": "NIST SP 800-53 Rev. 5",
+                "control_id": "CM-3",
+                "description": "Configuration change validation",
+                "relationship": "supporting",
+                "source": "https://csrc.nist.gov/pubs/sp/800/53/r5/upd1/final"
+            },
+            {
+                "framework": "ISO/IEC 27001:2022",
+                "control_id": "A.8.32",
+                "description": "Change management",
+                "relationship": "supporting",
+                "source": "https://www.iso.org/standard/27001"
+            },
+            {
+                "framework": "SOC 2 Type II",
+                "control_id": "CC8.1",
+                "description": "Change management \u2014 policy deployment validation",
+                "relationship": "supporting",
+                "source": "https://us.aicpa.org/interestareas/frc/assuranceadvisoryservices/sorhome"
+            }
+        ],
+        "ADS-GPO-014": [
+            {
+                "framework": "NIST SP 800-53 Rev. 5",
+                "control_id": "CM-2",
+                "description": "Baseline configuration",
+                "relationship": "supporting",
+                "source": "https://csrc.nist.gov/pubs/sp/800/53/r5/upd1/final"
+            },
+            {
+                "framework": "NIST SP 800-53 Rev. 5",
+                "control_id": "CM-6",
+                "description": "Configuration settings",
+                "relationship": "supporting",
+                "source": "https://csrc.nist.gov/pubs/sp/800/53/r5/upd1/final"
+            },
+            {
+                "framework": "ISO/IEC 27001:2022",
+                "control_id": "A.8.9",
+                "description": "Configuration consistency governance",
+                "relationship": "supporting",
+                "source": "https://www.iso.org/standard/27001"
+            }
+        ],
+        "ADS-GPO-015": [
+            {
+                "framework": "NIST SP 800-53 Rev. 5",
+                "control_id": "CP-4",
+                "description": "Contingency plan testing",
+                "relationship": "supporting",
+                "source": "https://csrc.nist.gov/pubs/sp/800/53/r5/upd1/final"
+            },
+            {
+                "framework": "NIST SP 800-53 Rev. 5",
+                "control_id": "CP-9",
+                "description": "System backup",
+                "relationship": "supporting",
+                "source": "https://csrc.nist.gov/pubs/sp/800/53/r5/upd1/final"
+            },
+            {
+                "framework": "ISO/IEC 27001:2022",
+                "control_id": "A.8.13",
+                "description": "Backup and restoration testing",
+                "relationship": "supporting",
+                "source": "https://www.iso.org/standard/27001"
+            }
+        ],
+        "ADS-IR-001": [
+            {
+                "framework": "NIST SP 800-53 Rev. 5",
+                "control_id": "IR-8",
+                "description": "Identity incident plan supports response planning",
+                "relationship": "supporting",
+                "source": "https://csrc.nist.gov/pubs/sp/800/53/r5/upd1/final"
+            }
+        ],
+        "ADS-IR-002": [
+            {
+                "framework": "NIST SP 800-53 Rev. 5",
+                "control_id": "IR-8",
+                "description": "Role assignment supports incident response accountability",
+                "relationship": "supporting",
+                "source": "https://csrc.nist.gov/pubs/sp/800/53/r5/upd1/final"
+            }
+        ],
+        "ADS-IR-003": [
+            {
+                "framework": "NIST SP 800-53 Rev. 5",
+                "control_id": "IR-4",
+                "description": "Triage procedures support incident handling",
+                "relationship": "supporting",
+                "source": "https://csrc.nist.gov/pubs/sp/800/53/r5/upd1/final"
+            }
+        ],
+        "ADS-IR-004": [
+            {
+                "framework": "NIST SP 800-53 Rev. 5",
+                "control_id": "IR-4",
+                "description": "Evidence handling procedures support incident management",
+                "relationship": "supporting",
+                "source": "https://csrc.nist.gov/pubs/sp/800/53/r5/upd1/final"
+            }
+        ],
+        "ADS-IR-005": [
+            {
+                "framework": "NIST SP 800-53 Rev. 5",
+                "control_id": "IR-3",
+                "description": "Communication exercises support response testing",
+                "relationship": "supporting",
+                "source": "https://csrc.nist.gov/pubs/sp/800/53/r5/upd1/final"
+            }
+        ],
+        "ADS-IR-006": [
+            {
+                "framework": "NIST SP 800-53 Rev. 5",
+                "control_id": "IR-4",
+                "description": "Approved containment authority supports incident management",
+                "relationship": "supporting",
+                "source": "https://csrc.nist.gov/pubs/sp/800/53/r5/upd1/final"
+            }
+        ],
+        "ADS-IR-007": [
+            {
+                "framework": "NIST SP 800-53 Rev. 5",
+                "control_id": "IR-4",
+                "description": "Recovery handoff supports coordinated incident response",
+                "relationship": "supporting",
+                "source": "https://csrc.nist.gov/pubs/sp/800/53/r5/upd1/final"
+            }
+        ],
+        "ADS-IR-008": [
+            {
+                "framework": "NIST SP 800-53 Rev. 5",
+                "control_id": "IR-3",
+                "description": "Tabletop exercises support response capability testing",
+                "relationship": "supporting",
+                "source": "https://csrc.nist.gov/pubs/sp/800/53/r5/upd1/final"
+            }
+        ],
+        "ADS-IR-009": [
+            {
+                "framework": "NIST SP 800-53 Rev. 5",
+                "control_id": "CA-5",
+                "description": "Incident corrective action supports remediation tracking",
+                "relationship": "supporting",
+                "source": "https://csrc.nist.gov/pubs/sp/800/53/r5/upd1/final"
+            }
+        ],
+        "ADS-LCK-001": [
+            {
+                "framework": "NIST SP 800-53 Rev. 5",
+                "control_id": "AC-7",
+                "description": "Unsuccessful logon attempts",
+                "relationship": "supporting",
+                "source": "https://csrc.nist.gov/pubs/sp/800/53/r5/upd1/final"
+            },
+            {
+                "framework": "ISO/IEC 27001:2022",
+                "control_id": "A.8.5",
+                "description": "Authentication security mechanisms",
+                "relationship": "supporting",
+                "source": "https://www.iso.org/standard/27001"
+            },
+            {
+                "framework": "PCI DSS v4.0.1",
+                "control_id": "8.3.4",
+                "description": "Failed authentication attempt restrictions",
+                "relationship": "supporting",
+                "source": "https://www.pcisecuritystandards.org/document_library/"
+            },
+            {
+                "framework": "SOC 2 Type II",
+                "control_id": "CC6.1",
+                "description": "Logical and physical access security \u2014 account lockout threshold",
+                "relationship": "supporting",
+                "source": "https://us.aicpa.org/interestareas/frc/assuranceadvisoryservices/sorhome"
+            }
+        ],
+        "ADS-LCK-002": [
+            {
+                "framework": "NIST SP 800-53 Rev. 5",
+                "control_id": "AC-7",
+                "description": "Unsuccessful logon attempts",
+                "relationship": "supporting",
+                "source": "https://csrc.nist.gov/pubs/sp/800/53/r5/upd1/final"
+            },
+            {
+                "framework": "ISO/IEC 27001:2022",
+                "control_id": "A.8.5",
+                "description": "Authentication security mechanisms",
+                "relationship": "supporting",
+                "source": "https://www.iso.org/standard/27001"
+            },
+            {
+                "framework": "PCI DSS v4.0.1",
+                "control_id": "8.3.4",
+                "description": "Failed authentication attempt restrictions",
+                "relationship": "supporting",
+                "source": "https://www.pcisecuritystandards.org/document_library/"
+            },
+            {
+                "framework": "SOC 2 Type II",
+                "control_id": "CC6.1",
+                "description": "Logical and physical access security \u2014 lockout duration",
+                "relationship": "supporting",
+                "source": "https://us.aicpa.org/interestareas/frc/assuranceadvisoryservices/sorhome"
+            }
+        ],
+        "ADS-LCK-003": [
+            {
+                "framework": "NIST SP 800-53 Rev. 5",
+                "control_id": "AC-7",
+                "description": "Unsuccessful logon attempts",
+                "relationship": "supporting",
+                "source": "https://csrc.nist.gov/pubs/sp/800/53/r5/upd1/final"
+            },
+            {
+                "framework": "ISO/IEC 27001:2022",
+                "control_id": "A.8.5",
+                "description": "Authentication security mechanisms",
+                "relationship": "supporting",
+                "source": "https://www.iso.org/standard/27001"
+            },
+            {
+                "framework": "PCI DSS v4.0.1",
+                "control_id": "8.3.4",
+                "description": "Failed authentication attempt restrictions",
+                "relationship": "supporting",
+                "source": "https://www.pcisecuritystandards.org/document_library/"
+            },
+            {
+                "framework": "SOC 2 Type II",
+                "control_id": "CC6.1",
+                "description": "Logical and physical access security \u2014 lockout counter reset",
+                "relationship": "supporting",
+                "source": "https://us.aicpa.org/interestareas/frc/assuranceadvisoryservices/sorhome"
+            }
+        ],
+        "ADS-LOG-001": [
+            {
+                "framework": "NIST SP 800-53 Rev. 5",
+                "control_id": "AU-2",
+                "description": "Event logging",
+                "relationship": "supporting",
+                "source": "https://csrc.nist.gov/pubs/sp/800/53/r5/upd1/final"
+            },
+            {
+                "framework": "NIST SP 800-53 Rev. 5",
+                "control_id": "AU-12",
+                "description": "Audit record generation",
+                "relationship": "supporting",
+                "source": "https://csrc.nist.gov/pubs/sp/800/53/r5/upd1/final"
+            },
+            {
+                "framework": "ISO/IEC 27001:2022",
+                "control_id": "A.8.15",
+                "description": "Security event recording and retention",
+                "relationship": "supporting",
+                "source": "https://www.iso.org/standard/27001"
+            },
+            {
+                "framework": "PCI DSS v4.0.1",
+                "control_id": "10.2.1",
+                "description": "Audit logging coverage",
+                "relationship": "supporting",
+                "source": "https://www.pcisecuritystandards.org/document_library/"
+            },
+            {
+                "framework": "SOC 2 Type II",
+                "control_id": "CC7.1",
+                "description": "Detection and monitoring \u2014 audit policy configuration",
+                "relationship": "supporting",
+                "source": "https://us.aicpa.org/interestareas/frc/assuranceadvisoryservices/sorhome"
+            }
+        ],
+        "ADS-LOG-002": [
+            {
+                "framework": "NIST SP 800-53 Rev. 5",
+                "control_id": "AU-9",
+                "description": "Protection of audit information",
+                "relationship": "supporting",
+                "source": "https://csrc.nist.gov/pubs/sp/800/53/r5/upd1/final"
+            },
+            {
+                "framework": "NIST SP 800-53 Rev. 5",
+                "control_id": "AU-12",
+                "description": "Audit record generation",
+                "relationship": "supporting",
+                "source": "https://csrc.nist.gov/pubs/sp/800/53/r5/upd1/final"
+            },
+            {
+                "framework": "ISO/IEC 27001:2022",
+                "control_id": "A.8.15",
+                "description": "Security event recording and retention",
+                "relationship": "supporting",
+                "source": "https://www.iso.org/standard/27001"
+            },
+            {
+                "framework": "PCI DSS v4.0.1",
+                "control_id": "10.3.3",
+                "description": "Centralized audit log protection",
+                "relationship": "supporting",
+                "source": "https://www.pcisecuritystandards.org/document_library/"
+            },
+            {
+                "framework": "SOC 2 Type II",
+                "control_id": "CC7.1",
+                "description": "Detection and monitoring \u2014 SIEM integration",
+                "relationship": "supporting",
+                "source": "https://us.aicpa.org/interestareas/frc/assuranceadvisoryservices/sorhome"
+            }
+        ],
+        "ADS-LOG-003": [
+            {
+                "framework": "NIST SP 800-53 Rev. 5",
+                "control_id": "AU-11",
+                "description": "Audit record retention",
+                "relationship": "supporting",
+                "source": "https://csrc.nist.gov/pubs/sp/800/53/r5/upd1/final"
+            },
+            {
+                "framework": "ISO/IEC 27001:2022",
+                "control_id": "A.8.15",
+                "description": "Security event recording and retention",
+                "relationship": "supporting",
+                "source": "https://www.iso.org/standard/27001"
+            },
+            {
+                "framework": "PCI DSS v4.0.1",
+                "control_id": "10.5.1",
+                "description": "Audit log retention",
+                "relationship": "supporting",
+                "source": "https://www.pcisecuritystandards.org/document_library/"
+            },
+            {
+                "framework": "SOC 2 Type II",
+                "control_id": "CC7.1",
+                "description": "Detection and monitoring \u2014 log retention",
+                "relationship": "supporting",
+                "source": "https://us.aicpa.org/interestareas/frc/assuranceadvisoryservices/sorhome"
+            }
+        ],
+        "ADS-LOG-004": [
+            {
+                "framework": "NIST SP 800-53 Rev. 5",
+                "control_id": "AU-6",
+                "description": "Audit record review and analysis",
+                "relationship": "supporting",
+                "source": "https://csrc.nist.gov/pubs/sp/800/53/r5/upd1/final"
+            },
+            {
+                "framework": "ISO/IEC 27001:2022",
+                "control_id": "A.8.16",
+                "description": "Security activity monitoring",
+                "relationship": "supporting",
+                "source": "https://www.iso.org/standard/27001"
+            },
+            {
+                "framework": "PCI DSS v4.0.1",
+                "control_id": "10.4.1",
+                "description": "Security event and audit log review",
+                "relationship": "supporting",
+                "source": "https://www.pcisecuritystandards.org/document_library/"
+            },
+            {
+                "framework": "SOC 2 Type II",
+                "control_id": "CC7.1",
+                "description": "Detection and monitoring \u2014 privileged action monitoring",
+                "relationship": "supporting",
+                "source": "https://us.aicpa.org/interestareas/frc/assuranceadvisoryservices/sorhome"
+            }
+        ],
+        "ADS-PRV-001": [
+            {
+                "framework": "NIST SP 800-53 Rev. 5",
+                "control_id": "AC-2",
+                "description": "Account management",
+                "relationship": "supporting",
+                "source": "https://csrc.nist.gov/pubs/sp/800/53/r5/upd1/final"
+            },
+            {
+                "framework": "NIST SP 800-53 Rev. 5",
+                "control_id": "AC-6",
+                "description": "Least privilege",
+                "relationship": "supporting",
+                "source": "https://csrc.nist.gov/pubs/sp/800/53/r5/upd1/final"
+            },
+            {
+                "framework": "ISO/IEC 27001:2022",
+                "control_id": "A.8.2",
+                "description": "Governance of privileged permissions",
+                "relationship": "supporting",
+                "source": "https://www.iso.org/standard/27001"
+            },
+            {
+                "framework": "PCI DSS v4.0.1",
+                "control_id": "7.2.3",
+                "description": "Authorization of access privileges",
+                "relationship": "supporting",
+                "source": "https://www.pcisecuritystandards.org/document_library/"
+            },
+            {
+                "framework": "SOC 2 Type II",
+                "control_id": "CC6.1",
+                "description": "Logical and physical access security \u2014 privileged group membership",
+                "relationship": "supporting",
+                "source": "https://us.aicpa.org/interestareas/frc/assuranceadvisoryservices/sorhome"
+            }
+        ],
+        "ADS-PRV-002": [
+            {
+                "framework": "NIST SP 800-53 Rev. 5",
+                "control_id": "AC-2",
+                "description": "Account management",
+                "relationship": "supporting",
+                "source": "https://csrc.nist.gov/pubs/sp/800/53/r5/upd1/final"
+            },
+            {
+                "framework": "NIST SP 800-53 Rev. 5",
+                "control_id": "AC-6",
+                "description": "Least privilege",
+                "relationship": "supporting",
+                "source": "https://csrc.nist.gov/pubs/sp/800/53/r5/upd1/final"
+            },
+            {
+                "framework": "ISO/IEC 27001:2022",
+                "control_id": "A.8.2",
+                "description": "Governance of privileged permissions",
+                "relationship": "supporting",
+                "source": "https://www.iso.org/standard/27001"
+            },
+            {
+                "framework": "ISO/IEC 27001:2022",
+                "control_id": "A.5.18",
+                "description": "Access provisioning, review and revocation",
+                "relationship": "supporting",
+                "source": "https://www.iso.org/standard/27001"
+            },
+            {
+                "framework": "PCI DSS v4.0.1",
+                "control_id": "7.2.4",
+                "description": "Periodic user access reviews",
+                "relationship": "supporting",
+                "source": "https://www.pcisecuritystandards.org/document_library/"
+            },
+            {
+                "framework": "SOC 2 Type II",
+                "control_id": "CC6.1",
+                "description": "Logical and physical access security \u2014 built-in admin account",
+                "relationship": "supporting",
+                "source": "https://us.aicpa.org/interestareas/frc/assuranceadvisoryservices/sorhome"
+            }
+        ],
+        "ADS-PRV-003": [
+            {
+                "framework": "NIST SP 800-53 Rev. 5",
+                "control_id": "AC-6",
+                "description": "Least privilege",
+                "relationship": "supporting",
+                "source": "https://csrc.nist.gov/pubs/sp/800/53/r5/upd1/final"
+            },
+            {
+                "framework": "ISO/IEC 27001:2022",
+                "control_id": "A.8.2",
+                "description": "Governance of privileged permissions",
+                "relationship": "supporting",
+                "source": "https://www.iso.org/standard/27001"
+            },
+            {
+                "framework": "PCI DSS v4.0.1",
+                "control_id": "7.2.2",
+                "description": "Least privilege access assignment",
+                "relationship": "supporting",
+                "source": "https://www.pcisecuritystandards.org/document_library/"
+            },
+            {
+                "framework": "SOC 2 Type II",
+                "control_id": "CC6.1",
+                "description": "Logical and physical access security \u2014 privileged access workstations",
+                "relationship": "supporting",
+                "source": "https://us.aicpa.org/interestareas/frc/assuranceadvisoryservices/sorhome"
+            }
+        ],
+        "ADS-PRV-004": [
+            {
+                "framework": "NIST SP 800-53 Rev. 5",
+                "control_id": "AC-6",
+                "description": "Least privilege",
+                "relationship": "supporting",
+                "source": "https://csrc.nist.gov/pubs/sp/800/53/r5/upd1/final"
+            },
+            {
+                "framework": "ISO/IEC 27001:2022",
+                "control_id": "A.8.2",
+                "description": "Governance of privileged permissions",
+                "relationship": "supporting",
+                "source": "https://www.iso.org/standard/27001"
+            },
+            {
+                "framework": "PCI DSS v4.0.1",
+                "control_id": "7.2.2",
+                "description": "Least privilege access assignment",
+                "relationship": "supporting",
+                "source": "https://www.pcisecuritystandards.org/document_library/"
+            },
+            {
+                "framework": "SOC 2 Type II",
+                "control_id": "CC6.1",
+                "description": "Logical and physical access security \u2014 admin tiering model",
+                "relationship": "supporting",
+                "source": "https://us.aicpa.org/interestareas/frc/assuranceadvisoryservices/sorhome"
+            }
+        ],
+        "ADS-PRV-005": [
+            {
+                "framework": "NIST SP 800-53 Rev. 5",
+                "control_id": "AC-2",
+                "description": "Account management",
+                "relationship": "supporting",
+                "source": "https://csrc.nist.gov/pubs/sp/800/53/r5/upd1/final"
+            },
+            {
+                "framework": "ISO/IEC 27001:2022",
+                "control_id": "A.8.2",
+                "description": "Governance of privileged permissions",
+                "relationship": "supporting",
+                "source": "https://www.iso.org/standard/27001"
+            },
+            {
+                "framework": "PCI DSS v4.0.1",
+                "control_id": "8.2.2",
+                "description": "Shared account restrictions",
+                "relationship": "supporting",
+                "source": "https://www.pcisecuritystandards.org/document_library/"
+            },
+            {
+                "framework": "SOC 2 Type II",
+                "control_id": "CC6.1",
+                "description": "Logical and physical access security \u2014 PAM implementation",
+                "relationship": "supporting",
+                "source": "https://us.aicpa.org/interestareas/frc/assuranceadvisoryservices/sorhome"
+            }
+        ],
+        "ADS-PRV-006": [
+            {
+                "framework": "NIST SP 800-53 Rev. 5",
+                "control_id": "AC-6",
+                "description": "Least privilege",
+                "relationship": "supporting",
+                "source": "https://csrc.nist.gov/pubs/sp/800/53/r5/upd1/final"
+            },
+            {
+                "framework": "NIST SP 800-53 Rev. 5",
+                "control_id": "AU-6",
+                "description": "Audit record review and analysis",
+                "relationship": "supporting",
+                "source": "https://csrc.nist.gov/pubs/sp/800/53/r5/upd1/final"
+            },
+            {
+                "framework": "ISO/IEC 27001:2022",
+                "control_id": "A.8.2",
+                "description": "Governance of privileged permissions",
+                "relationship": "supporting",
+                "source": "https://www.iso.org/standard/27001"
+            },
+            {
+                "framework": "ISO/IEC 27001:2022",
+                "control_id": "A.8.16",
+                "description": "Security activity monitoring",
+                "relationship": "supporting",
+                "source": "https://www.iso.org/standard/27001"
+            },
+            {
+                "framework": "PCI DSS v4.0.1",
+                "control_id": "10.2.1.2",
+                "description": "Administrative activity logging",
+                "relationship": "supporting",
+                "source": "https://www.pcisecuritystandards.org/document_library/"
+            },
+            {
+                "framework": "SOC 2 Type II",
+                "control_id": "CC6.1",
+                "description": "Logical and physical access security \u2014 Protected Users group",
+                "relationship": "supporting",
+                "source": "https://us.aicpa.org/interestareas/frc/assuranceadvisoryservices/sorhome"
+            }
+        ],
+        "ADS-PRV-007": [
+            {
+                "framework": "NIST SP 800-53 Rev. 5",
+                "control_id": "AC-2",
+                "description": "Account management",
+                "relationship": "supporting",
+                "source": "https://csrc.nist.gov/pubs/sp/800/53/r5/upd1/final"
+            },
+            {
+                "framework": "NIST SP 800-53 Rev. 5",
+                "control_id": "AC-6",
+                "description": "Least privilege",
+                "relationship": "supporting",
+                "source": "https://csrc.nist.gov/pubs/sp/800/53/r5/upd1/final"
+            },
+            {
+                "framework": "ISO/IEC 27001:2022",
+                "control_id": "A.8.2",
+                "description": "Governance of privileged permissions",
+                "relationship": "supporting",
+                "source": "https://www.iso.org/standard/27001"
+            },
+            {
+                "framework": "ISO/IEC 27001:2022",
+                "control_id": "A.5.18",
+                "description": "Access provisioning, review and revocation",
+                "relationship": "supporting",
+                "source": "https://www.iso.org/standard/27001"
+            },
+            {
+                "framework": "PCI DSS v4.0.1",
+                "control_id": "8.2.4",
+                "description": "Account lifecycle authorization",
+                "relationship": "supporting",
+                "source": "https://www.pcisecuritystandards.org/document_library/"
+            },
+            {
+                "framework": "SOC 2 Type II",
+                "control_id": "CC6.2",
+                "description": "Access provisioning \u2014 privileged access reviews",
+                "relationship": "supporting",
+                "source": "https://us.aicpa.org/interestareas/frc/assuranceadvisoryservices/sorhome"
+            }
+        ],
+        "ADS-PWD-001": [
+            {
+                "framework": "NIST SP 800-53 Rev. 5",
+                "control_id": "IA-5",
+                "description": "Authenticator management",
+                "relationship": "supporting",
+                "source": "https://csrc.nist.gov/pubs/sp/800/53/r5/upd1/final"
+            },
+            {
+                "framework": "ISO/IEC 27001:2022",
+                "control_id": "A.5.17",
+                "description": "Management of authentication credentials",
+                "relationship": "supporting",
+                "source": "https://www.iso.org/standard/27001"
+            },
+            {
+                "framework": "ISO/IEC 27001:2022",
+                "control_id": "A.8.5",
+                "description": "Authentication security mechanisms",
+                "relationship": "supporting",
+                "source": "https://www.iso.org/standard/27001"
+            },
+            {
+                "framework": "PCI DSS v4.0.1",
+                "control_id": "8.3.6",
+                "description": "Password length and complexity",
+                "relationship": "supporting",
+                "source": "https://www.pcisecuritystandards.org/document_library/"
+            },
+            {
+                "framework": "SOC 2 Type II",
+                "control_id": "CC6.1",
+                "description": "Logical and physical access security \u2014 password length",
+                "relationship": "supporting",
+                "source": "https://us.aicpa.org/interestareas/frc/assuranceadvisoryservices/sorhome"
+            }
+        ],
+        "ADS-PWD-002": [
+            {
+                "framework": "NIST SP 800-53 Rev. 5",
+                "control_id": "IA-5",
+                "description": "Authenticator management",
+                "relationship": "supporting",
+                "source": "https://csrc.nist.gov/pubs/sp/800/53/r5/upd1/final"
+            },
+            {
+                "framework": "ISO/IEC 27001:2022",
+                "control_id": "A.5.17",
+                "description": "Management of authentication credentials",
+                "relationship": "supporting",
+                "source": "https://www.iso.org/standard/27001"
+            },
+            {
+                "framework": "PCI DSS v4.0.1",
+                "control_id": "8.3.7",
+                "description": "Password reuse restrictions",
+                "relationship": "supporting",
+                "source": "https://www.pcisecuritystandards.org/document_library/"
+            },
+            {
+                "framework": "SOC 2 Type II",
+                "control_id": "CC6.1",
+                "description": "Logical and physical access security \u2014 password history",
+                "relationship": "supporting",
+                "source": "https://us.aicpa.org/interestareas/frc/assuranceadvisoryservices/sorhome"
+            }
+        ],
+        "ADS-PWD-003": [
+            {
+                "framework": "NIST SP 800-53 Rev. 5",
+                "control_id": "IA-5",
+                "description": "Authenticator management",
+                "relationship": "supporting",
+                "source": "https://csrc.nist.gov/pubs/sp/800/53/r5/upd1/final"
+            },
+            {
+                "framework": "ISO/IEC 27001:2022",
+                "control_id": "A.5.17",
+                "description": "Management of authentication credentials",
+                "relationship": "supporting",
+                "source": "https://www.iso.org/standard/27001"
+            },
+            {
+                "framework": "ISO/IEC 27001:2022",
+                "control_id": "A.8.5",
+                "description": "Authentication security mechanisms",
+                "relationship": "supporting",
+                "source": "https://www.iso.org/standard/27001"
+            },
+            {
+                "framework": "PCI DSS v4.0.1",
+                "control_id": "8.3.6",
+                "description": "Password length and complexity",
+                "relationship": "supporting",
+                "source": "https://www.pcisecuritystandards.org/document_library/"
+            },
+            {
+                "framework": "SOC 2 Type II",
+                "control_id": "CC6.1",
+                "description": "Logical and physical access security \u2014 password complexity",
+                "relationship": "supporting",
+                "source": "https://us.aicpa.org/interestareas/frc/assuranceadvisoryservices/sorhome"
+            }
+        ],
+        "ADS-PWD-004": [
+            {
+                "framework": "NIST SP 800-53 Rev. 5",
+                "control_id": "IA-5",
+                "description": "Authenticator management",
+                "relationship": "supporting",
+                "source": "https://csrc.nist.gov/pubs/sp/800/53/r5/upd1/final"
+            },
+            {
+                "framework": "NIST SP 800-53 Rev. 5",
+                "control_id": "SC-13",
+                "description": "Cryptographic protection",
+                "relationship": "supporting",
+                "source": "https://csrc.nist.gov/pubs/sp/800/53/r5/upd1/final"
+            },
+            {
+                "framework": "ISO/IEC 27001:2022",
+                "control_id": "A.5.17",
+                "description": "Management of authentication credentials",
+                "relationship": "supporting",
+                "source": "https://www.iso.org/standard/27001"
+            },
+            {
+                "framework": "PCI DSS v4.0.1",
+                "control_id": "8.3.2",
+                "description": "Protection of authentication factors",
+                "relationship": "supporting",
+                "source": "https://www.pcisecuritystandards.org/document_library/"
+            },
+            {
+                "framework": "SOC 2 Type II",
+                "control_id": "CC6.1",
+                "description": "Logical and physical access security \u2014 reversible encryption",
+                "relationship": "supporting",
+                "source": "https://us.aicpa.org/interestareas/frc/assuranceadvisoryservices/sorhome"
+            }
+        ],
+        "ADS-REC-001": [
+            {
+                "framework": "NIST SP 800-53 Rev. 5",
+                "control_id": "CP-2",
+                "description": "Recovery objectives support contingency planning",
+                "relationship": "supporting",
+                "source": "https://csrc.nist.gov/pubs/sp/800/53/r5/upd1/final"
+            },
+            {
+                "framework": "SOC 2 Type II",
+                "control_id": "CC9.1",
+                "description": "Risk mitigation \u2014 AD backup and recovery",
+                "relationship": "supporting",
+                "source": "https://us.aicpa.org/interestareas/frc/assuranceadvisoryservices/sorhome"
+            }
+        ],
+        "ADS-REC-002": [
+            {
+                "framework": "NIST SP 800-53 Rev. 5",
+                "control_id": "CP-2",
+                "description": "Documented recovery planning supports contingency readiness",
+                "relationship": "supporting",
+                "source": "https://csrc.nist.gov/pubs/sp/800/53/r5/upd1/final"
+            }
+        ],
+        "ADS-REC-003": [
+            {
+                "framework": "NIST SP 800-53 Rev. 5",
+                "control_id": "CP-9",
+                "description": "Isolated backup evidence supports backup protection",
+                "relationship": "supporting",
+                "source": "https://csrc.nist.gov/pubs/sp/800/53/r5/upd1/final"
+            }
+        ],
+        "ADS-REC-004": [
+            {
+                "framework": "NIST SP 800-53 Rev. 5",
+                "control_id": "CP-9",
+                "description": "Integrity verification supports dependable backups",
+                "relationship": "supporting",
+                "source": "https://csrc.nist.gov/pubs/sp/800/53/r5/upd1/final"
+            }
+        ],
+        "ADS-REC-005": [
+            {
+                "framework": "NIST SP 800-53 Rev. 5",
+                "control_id": "CP-4",
+                "description": "Recovery exercises support continuity testing",
+                "relationship": "supporting",
+                "source": "https://csrc.nist.gov/pubs/sp/800/53/r5/upd1/final"
+            }
+        ],
+        "ADS-REC-006": [
+            {
+                "framework": "NIST SP 800-53 Rev. 5",
+                "control_id": "CP-2",
+                "description": "Recovery dependencies support contingency planning",
+                "relationship": "supporting",
+                "source": "https://csrc.nist.gov/pubs/sp/800/53/r5/upd1/final"
+            }
+        ],
+        "ADS-REC-007": [
+            {
+                "framework": "NIST SP 800-53 Rev. 5",
+                "control_id": "CP-2",
+                "description": "Recovery contact and responsibility records support planning",
+                "relationship": "supporting",
+                "source": "https://csrc.nist.gov/pubs/sp/800/53/r5/upd1/final"
+            }
+        ],
+        "ADS-REC-008": [
+            {
+                "framework": "NIST SP 800-53 Rev. 5",
+                "control_id": "CP-4",
+                "description": "Exercise evidence supports contingency test review",
+                "relationship": "supporting",
+                "source": "https://csrc.nist.gov/pubs/sp/800/53/r5/upd1/final"
+            }
+        ],
+        "ADS-REC-009": [
+            {
+                "framework": "NIST SP 800-53 Rev. 5",
+                "control_id": "CA-5",
+                "description": "Recovery findings tracking supports corrective action planning",
+                "relationship": "supporting",
+                "source": "https://csrc.nist.gov/pubs/sp/800/53/r5/upd1/final"
+            }
+        ],
+        "ADS-SVC-001": [
+            {
+                "framework": "NIST SP 800-53 Rev. 5",
+                "control_id": "AC-2",
+                "description": "Account management",
+                "relationship": "supporting",
+                "source": "https://csrc.nist.gov/pubs/sp/800/53/r5/upd1/final"
+            },
+            {
+                "framework": "ISO/IEC 27001:2022",
+                "control_id": "A.5.16",
+                "description": "Identity lifecycle governance",
+                "relationship": "supporting",
+                "source": "https://www.iso.org/standard/27001"
+            },
+            {
+                "framework": "SOC 2 Type II",
+                "control_id": "CC6.3",
+                "description": "Access removal \u2014 service account lifecycle",
+                "relationship": "supporting",
+                "source": "https://us.aicpa.org/interestareas/frc/assuranceadvisoryservices/sorhome"
+            }
+        ],
+        "ADS-SVC-002": [
+            {
+                "framework": "NIST SP 800-53 Rev. 5",
+                "control_id": "IA-5",
+                "description": "Authenticator management",
+                "relationship": "supporting",
+                "source": "https://csrc.nist.gov/pubs/sp/800/53/r5/upd1/final"
+            },
+            {
+                "framework": "ISO/IEC 27001:2022",
+                "control_id": "A.5.17",
+                "description": "Management of authentication credentials",
+                "relationship": "supporting",
+                "source": "https://www.iso.org/standard/27001"
+            },
+            {
+                "framework": "SOC 2 Type II",
+                "control_id": "CC6.1",
+                "description": "Logical and physical access security \u2014 managed service accounts",
+                "relationship": "supporting",
+                "source": "https://us.aicpa.org/interestareas/frc/assuranceadvisoryservices/sorhome"
+            }
+        ],
+        "ADS-SVC-003": [
+            {
+                "framework": "NIST SP 800-53 Rev. 5",
+                "control_id": "IA-5",
+                "description": "Authenticator management",
+                "relationship": "supporting",
+                "source": "https://csrc.nist.gov/pubs/sp/800/53/r5/upd1/final"
+            },
+            {
+                "framework": "ISO/IEC 27001:2022",
+                "control_id": "A.5.17",
+                "description": "Management of authentication credentials",
+                "relationship": "supporting",
+                "source": "https://www.iso.org/standard/27001"
+            },
+            {
+                "framework": "PCI DSS v4.0.1",
+                "control_id": "8.6.3",
+                "description": "Application and system account credential protection",
+                "relationship": "supporting",
+                "source": "https://www.pcisecuritystandards.org/document_library/"
+            },
+            {
+                "framework": "SOC 2 Type II",
+                "control_id": "CC6.1",
+                "description": "Logical and physical access security \u2014 service account security",
+                "relationship": "supporting",
+                "source": "https://us.aicpa.org/interestareas/frc/assuranceadvisoryservices/sorhome"
+            }
+        ],
+        "ADS-SVC-004": [
+            {
+                "framework": "NIST SP 800-53 Rev. 5",
+                "control_id": "AC-6",
+                "description": "Least privilege",
+                "relationship": "supporting",
+                "source": "https://csrc.nist.gov/pubs/sp/800/53/r5/upd1/final"
+            },
+            {
+                "framework": "ISO/IEC 27001:2022",
+                "control_id": "A.5.18",
+                "description": "Access provisioning, review and revocation",
+                "relationship": "supporting",
+                "source": "https://www.iso.org/standard/27001"
+            },
+            {
+                "framework": "PCI DSS v4.0.1",
+                "control_id": "7.2.5",
+                "description": "Application and system account permissions",
+                "relationship": "supporting",
+                "source": "https://www.pcisecuritystandards.org/document_library/"
+            },
+            {
+                "framework": "SOC 2 Type II",
+                "control_id": "CC6.1",
+                "description": "Logical and physical access security \u2014 service account passwords",
+                "relationship": "supporting",
+                "source": "https://us.aicpa.org/interestareas/frc/assuranceadvisoryservices/sorhome"
+            }
+        ],
+        "ADS-SVC-005": [
+            {
+                "framework": "NIST SP 800-53 Rev. 5",
+                "control_id": "AC-2",
+                "description": "Account management",
+                "relationship": "supporting",
+                "source": "https://csrc.nist.gov/pubs/sp/800/53/r5/upd1/final"
+            },
+            {
+                "framework": "ISO/IEC 27001:2022",
+                "control_id": "A.5.16",
+                "description": "Identity lifecycle governance",
+                "relationship": "supporting",
+                "source": "https://www.iso.org/standard/27001"
+            },
+            {
+                "framework": "ISO/IEC 27001:2022",
+                "control_id": "A.5.18",
+                "description": "Access provisioning, review and revocation",
+                "relationship": "supporting",
+                "source": "https://www.iso.org/standard/27001"
+            },
+            {
+                "framework": "PCI DSS v4.0.1",
+                "control_id": "7.2.5.1",
+                "description": "Application and system account access reviews",
+                "relationship": "supporting",
+                "source": "https://www.pcisecuritystandards.org/document_library/"
+            },
+            {
+                "framework": "SOC 2 Type II",
+                "control_id": "CC6.2",
+                "description": "Access provisioning \u2014 service account documentation",
+                "relationship": "supporting",
+                "source": "https://us.aicpa.org/interestareas/frc/assuranceadvisoryservices/sorhome"
+            }
+        ]
+    }
+}

@@ -1,0 +1,16 @@
+include README.md LICENSE CHANGELOG.md SECURITY.md CONTRIBUTING.md
+include BUILD-1-VALIDATION.md BUILD-2-VALIDATION.md BUILD-3-VALIDATION.md BUILD-4-VALIDATION.md
+recursive-include adsentinel *.html *.js *.json
+recursive-include baselines *.json
+recursive-include examples *.json
+recursive-include docs *.md *.png
+recursive-include tests *.py *.json *.inf
+recursive-include scripts *.py
+recursive-include release requirements-*.txt
+prune release/wheelhouse
+prune dist
+prune build
+global-exclude *.pyc
+
+include release/README.md
+include .github/workflows/ci.yml
