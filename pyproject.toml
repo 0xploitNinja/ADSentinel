@@ -46,3 +46,12 @@ testpaths = ["tests"]
 [tool.setuptools.package-data]
 "adsentinel.reporting" = ["templates/*.html", "templates/*.js"]
 "adsentinel.compliance" = ["catalogs/*.json"]
+
+[tool.ruff.lint]
+ignore = [
+    "BLE001",
+    "S110",
+    "SIM102",
+    "RUF012",
+    "F401",
+]

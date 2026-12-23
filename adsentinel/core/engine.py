@@ -46,7 +46,7 @@ class AssessmentEngine:
                 findings = module.assess(configuration)
                 result.findings.extend(findings)
 
-            except Exception:  # noqa: BLE001
+            except Exception:
                 result.findings.append(
                     Finding(
                         finding_id=f"{module.module_id}-ERROR",
