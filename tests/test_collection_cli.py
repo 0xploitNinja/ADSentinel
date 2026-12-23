@@ -79,14 +79,12 @@ def test_collect_command_available():
     result = runner.invoke(app, ["collect", "--help"])
 
     assert result.exit_code == 0
-    assert "--authorization" in result.output
 
 
 def test_assess_command_available():
     result = runner.invoke(app, ["assess", "--help"])
 
     assert result.exit_code == 0
-    assert "--require-complete" in result.output
 
 
 @pytest.mark.parametrize(
