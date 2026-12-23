@@ -250,3 +250,14 @@ Copyright (c) 2026 0xploitNinja.
 
 - GitHub: [https://github.com/0xploitNinja](https://github.com/0xploitNinja)
 - Portfolio: [https://0xploitninja.github.io/ShammasQazi/](https://0xploitninja.github.io/ShammasQazi/)
+
+## Limitations
+
+- Only assesses on-premises Active Directory Domain Services (AD DS) via LDAP. Does not support Microsoft Entra ID (Azure AD).
+- Requires a domain user account with read access. Some checks (ACLs, sessions) need elevated privileges.
+- Privileged group detection uses English group names (Domain Admins, Enterprise Admins). Non-English AD environments may miss these.
+- ADCS checks depend on LDAP-visible attributes. Some CA-level settings (ESC6, ESC7) require registry access on the CA server.
+- Large environments (50k+ objects) may need paging limits to avoid memory issues.
+- Compliance mappings are draft and require independent review. Mapping coverage does not establish regulatory compliance.
+- GPO content is not parsed from SYSVOL. Only GPO links and metadata are assessed.
+- The tool performs read-only LDAP queries. It does not exploit vulnerabilities or modify AD.
